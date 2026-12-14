@@ -84,7 +84,7 @@ This slope error can reverse the sign of a material sensitivity. Let $`g=G_f/G_0
 
 Forward and reverse automatic differentiation, implicit differentiation, discrete adjoints, and finite differences agree on the negative discrete sensitivity. [Giles and Ulbrich (2010)](https://doi.org/10.1137/080727464) studied a related question about the convergence of sensitivity approximations.
 
-A separate experiment with coupled displacement and damage finite elements reveals another mechanism. The discrete and continuum stress sensitivities have the same sign, while the stress residuals have opposite signs. A single step along the discrete descent direction reduces the discrete objective by 68% and increases its continuum counterpart by 36%.
+A separate experiment with coupled displacement and damage finite elements reveals another mechanism. The discrete and continuum stress sensitivities have the same sign, while the stress residuals have opposite signs. A single step along the discrete descent direction reduces the discrete objective by 68% and increases its continuum counterpart by 36%. In differentiable simulation and inverse design, estimates of gradient error could guide adaptive mesh refinement.
 
 ## Spatial confinement turns softening into hardening
 
@@ -122,6 +122,8 @@ The work of separation $`G_{\mathrm{eff}}`$ increases as soon as the full band n
 
 For $`1/2\leq r<1`$, the area under the curve increases even though the peak traction remains $`f_t`$. Below $`r=1/2`$, traction initially rises with opening.
 
+This dependence on the width of the damage window suggests a way to tailor fracture responses through geometry, e.g., in architected materials and thin interfaces.
+
 ## The role of transverse deformation in cohesive fracture
 
 Even when the full damage band fits inside a strip, the lateral boundary conditions affect its cohesive response. Consider a strip under plane stress with its sides restrained against transverse displacement. The hybrid Rankine formulation of Wu and Nguyen then admits an analytical solution with the one-dimensional damage profile. At the same central damage, the opening depends on Poisson's ratio $`\nu`$ through
@@ -150,6 +152,8 @@ Releasing the lateral restraint changes the compatibility conditions. For tracti
 
 At $`\nu=0.2`$ and $`d_*=0.8`$, the free sides allow transverse variations in damage and give rise to shear stress within the band. The markers trace finite element equilibria up to $`d_*=0.8`$.
 
+The contrast between restrained and free sides motivates the development of cohesive phase-field formulations that account for transverse deformation under multiaxial loading and different boundary conditions.
+
 ## Additional insights
 
 **Damage irreversibility.** Consider two profiles with a common inverse law and a fixed crack center. Suppose peak damage increases while the loading coefficient stays constant or decreases. Pointwise damage irreversibility then holds if and only if the band width does not decrease. For the power family of [Wu (2024)](https://doi.org/10.1016/j.jmps.2024.105841), this holds precisely when the traction order $`p`$ satisfies $`p\geq1`$. Extending the geometry to $`0<p<1`$ produces shrinking bands.
@@ -167,7 +171,7 @@ A_b\to\infty,
 \end{cases}
 ```
 
-In the cohesive regime, we also formalize the relaxation of the sharp cohesive energy. For related variational results, see [Conti et al. (2016)](https://doi.org/10.1016/j.anihpc.2015.02.001) and [Alessi et al. (2026)](https://doi.org/10.1137/25M1759781).
+In the cohesive regime, we also formalize the relaxation of the sharp cohesive energy. For related variational results, see [Conti et al. (2016)](https://doi.org/10.1016/j.anihpc.2015.02.001) and [Alessi et al. (2026)](https://doi.org/10.1137/25M1759781). This classification provides a mathematical basis for selecting parameters and constructing phase-field fracture models with a prescribed limiting response.
 
 **Global stability.** Consider a bar with intact ends under prescribed displacement. If the full band fits inside the bar, the partially damaged equilibrium minimizes the total energy globally whenever
 
@@ -187,6 +191,10 @@ W_1(z)=1-z,
 ```
 
 **Notes on the formulation.** In revisiting the formulation of [Wu (2024)](https://doi.org/10.1016/j.jmps.2024.105841), we noted a few expressions that could benefit from clarification. Let $`\mu`$, $`\omega`$, and $`\varpi`$ denote the auxiliary, degradation, and dissipation functions, respectively. In Eq. (2.22), the endpoint condition $`\varpi'\to0`$ corresponds to $`\mu'=o(\omega^{-2})`$. The inverse profile in Eq. (4.5) takes the lower integration limit $`d`$ and a prefactor $`b`$, while the damage rate in Eq. (4.34) includes a factor of $`\cos^2(x/b)`$. The conclusion on damage irreversibility remains unchanged.
+
+## Perspective
+
+We see formal verification as a means of scientific discovery. Revisiting classical theories through machine-checked mathematics can reveal hidden assumptions, unexpected behaviors, and new directions for computational mechanics.
 
 ## Formalization and reproduction
 
