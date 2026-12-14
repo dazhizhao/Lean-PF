@@ -1,0 +1,18 @@
+{
+  "unfinished": {
+    "exit": 1,
+    "matched": "Forbidden"
+  },
+  "shortcut": {
+    "exit": 1,
+    "matched": "Forbidden"
+  },
+  "extra": {
+    "exit": 1,
+    "matched": "Forbidden"
+  },
+  "wrong": {
+    "exit": 1,
+    "matched": "mismatch"
+  }
+}

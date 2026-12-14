@@ -1,0 +1,14 @@
+{
+  "name": "astraviz_3d_explorer",
+  "version": "1.0.0",
+  "description": "Offline Lean-PF atlas adapted from LAMM MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "0.25.9",
+    "three": "0.180.0"
+  },
+  "private": true
+}

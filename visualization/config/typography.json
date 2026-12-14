@@ -1,0 +1,38 @@
+{
+  "search_only": [
+    "LeanPF.Wu2018.GridLimit",
+    "LeanPF.Gamma.Griffith",
+    "LeanPF.Gamma.Relaxation",
+    "LeanPF.Gamma.Cantor"
+  ],
+  "dendrite": {
+    "left": [
+      "LeanPF.Gamma.Convergence",
+      "LeanPF.Wu2018.Joint",
+      "LeanPF.Wu2018.Sensitivity",
+      "LeanPF.Wu2018.Scale",
+      "LeanPF.Wu2018.Response",
+      "LeanPF.Wu2018.Model"
+    ],
+    "size": 30,
+    "margin": 27,
+    "vertical_margin": 78,
+    "spacing": 2.45,
+    "clearance": 8
+  },
+  "protein-fibers": {
+    "left": [
+      "LeanPF.Examples.PhaseField",
+      "LeanPF.PlaneStress.FreeBoundaryRigidity",
+      "LeanPF.Wu2018.Joint",
+      "LeanPF.Wu2018.Sensitivity",
+      "LeanPF.Wu2018.Scale",
+      "LeanPF.Wu2018.Model"
+    ],
+    "size": 45,
+    "margin": 44,
+    "vertical_margin": 54,
+    "spacing": 1.95,
+    "clearance": 20
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Lean-PF adaptation of the LAMM MIT proof atlas. See About for licenses. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Formalizing Length-Scale Insensitivity in Phase-Field Fracture</title><style>/* CSS */</style></head>
+<body>
+<div id="app">
+<header class="topbar">
+ <div class="brand"><h1>Phase-Field Fracture</h1><span class="brand-accent">Lean 4 · Proof atlas</span></div>
+ <div class="metrics" id="metrics" aria-live="polite">Loading source graph…</div>
+ <div class="toolbar">
+  <label>Structure <select id="layout" aria-label="Structure"></select></label>
+  <label>Palette <select id="palette" aria-label="Color palette"></select></label>
+  <button id="resetView" title="Restore front view">Reset view</button>
+  <button id="toggleLabels" class="toggle on" aria-pressed="true">Labels</button>
+ </div>
+</header>
+<main class="workspace" id="workspace">
+ <div class="viz-area" id="vizArea">
+  <div class="graph-shell" id="graphShell">
+   <div class="viewport" id="viewport"><canvas id="graphCanvas" aria-label="Interactive three-dimensional graph of Lean module imports" tabindex="0"></canvas></div>
+   <svg id="labelsLayer" class="labels-layer" aria-hidden="true"></svg>
+   <div id="loading" class="loading"><span class="spinner"></span><strong>Building the 3D atlas</strong><span>Preparing source-derived geometry</span></div>
+  </div>
+  <div class="searchbox">
+   <label for="searchInput">Module or declaration</label>
+   <input id="searchInput" type="search" placeholder="Search Lean names…" autocomplete="off" aria-controls="searchResults">
+   <div id="searchResults" class="search-results" hidden></div>
+  </div>
+  <div class="view-hint">Drag to orbit · wheel or pinch to zoom · right-drag to pan · select a node</div>
+ </div>
+ <aside id="inspector" class="inspector" hidden>
+  <div class="panel-header"><span id="detailTitle">Module view</span><button id="closePanel" aria-label="Close detail">×</button></div>
+  <div id="detail"></div>
+ </aside>
+</main>
+<footer class="controlbar">
+ <div class="playback">
+  <button id="playBtn" class="play" aria-label="Play build">Play build</button>
+  <button id="stepBack" title="Previous dependency stage" aria-label="Previous stage">‹</button>
+  <button id="stepNext" title="Next dependency stage" aria-label="Next stage">›</button>
+  <button id="completeBtn" title="Show complete network">Complete</button>
+ </div>
+ <div class="timeline">
+  <div class="time-row"><span id="stageReadout">Complete</span><span id="reachedReadout"></span></div>
+  <input id="stageSlider" aria-label="Dependency build stage" type="range" min="0" max="1" value="1" step="0.02">
+  <div class="time-hints"><span>Foundations</span><span>Full library</span></div>
+ </div>
+ <div class="play-options">
+  <button id="orbitBtn" aria-pressed="false" class="toggle">Auto orbit</button>
+  <label>Speed <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+ </div>
+</footer>
+<div class="provenance-bar"><span id="sourcePin"></span><span>Curves show imports and membership. Select a declaration to trace its references.</span><button id="aboutBtn" class="text-button">About</button></div>
+<dialog id="about"><div class="panel-header"><strong>About this atlas</strong><button id="closeAbout" aria-label="Close about">×</button></div><h2>Formalizing Length-Scale Insensitivity in Phase-Field Fracture</h2>
+<p>An interactive map of the Lean 4 formalization of length-scale insensitivity in phase-field fracture.</p>
+<p>Read the spine from phase-field geometry up to the library root. Each step follows an actual import from prerequisite to importer. Side branches end in declarations owned by each module. Larger tips emphasize mapped results and handwritten public theorems. Growth shows import order, independent of physical time.</p>
+<p>Select a tip or search by Lean name. Dashed lines connect the selected declaration to its direct references inside Lean-PF. The inspector retains every recorded role. Follow a name to inspect it, or expand the transitive set. Self-references are listed separately. Generated declarations may lack a source line.</p>
+<p>Visualization adapted from the open-source proof atlas by the Laboratory for Atomistic and Molecular Mechanics, MIT. This attribution concerns visualization software only.</p>
+<details><summary>Credits and licenses</summary><pre id="credits"></pre></details><p id="aboutSource"></p><button id="aboutOK">Close</button></dialog>
+<div id="error" role="alert" hidden></div>
+</div>
+<script id="atlas-data" type="application/json">/* DATA */</script>
+<script>/* APP */</script>
+</body></html>

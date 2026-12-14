@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/lamm-mit/multiscale-fracture-lean",
+  "commit": "6f32aaf17294dfb8ec21b880b705d37b4b0c9917",
+  "license": "Apache-2.0",
+  "directory": "viz"
+}

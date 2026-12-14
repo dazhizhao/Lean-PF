@@ -1,0 +1,19 @@
+Lean-PF proof visualization
+
+Adapted from the open-source proof atlas in lamm-mit/multiscale-fracture-lean
+https://github.com/lamm-mit/multiscale-fracture-lean
+Markus J. Buehler, Laboratory for Atomistic and Molecular Mechanics, MIT
+Revision 6f32aaf17294dfb8ec21b880b705d37b4b0c9917, Apache License 2.0.
+This credit covers the original visualization tools only. Lean-PF is an independent project.
+The upstream repository supplied LICENSE and no separate NOTICE file.
+
+Reused from viz/ under upstream/
+  source.py (unchanged), atlas.py, vertical.py and label_safe.py
+  3d/atlas3d.py, 3d/render3d.py, 3d/rebuild_3d.py and 3d/requirements.txt
+  3d/explorer/build.mjs, src/{app.js,index.html,styles.css}, package and lock files,
+  licenses/Three.js-LICENSE and licenses/esbuild-LICENSE.md.
+
+Lean-PF changes include kernel memberships, module colors, scientific callouts,
+spacing, terminal radii, white-background rendering, camera framing, vector export,
+offline inspection of typed declaration references, mobile controls and attribution.
+Three.js and esbuild are MIT licensed. Their license texts are included in the explorer.

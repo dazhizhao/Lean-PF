@@ -1,0 +1,13 @@
+[project]
+name = "lean-pf"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sympy==1.14.0", "numpy==2.5.5", "scipy==1.18.1",
+    "mpmath==1.3.0", "matplotlib==3.11.2", "pillow==13.0.0",
+    "scikit-fem==12.0.2", "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["symbolic/tests", "experiments/release_atlas/tests"]
+cache_dir = "output/pytest-cache"

@@ -1,0 +1,20 @@
+name = "LeanPF"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["LeanPF"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# The Mathlib header requires its own license notice.
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeanPF"

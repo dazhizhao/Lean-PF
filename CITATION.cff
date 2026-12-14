@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite Lean-PF as research software and credit the original work of Wu and Nguyen."
+type: software
+title: "Formalizing Length-Scale Insensitivity in Phase-Field Fracture"
+authors:
+  - family-names: Zhao
+    given-names: Dazhi
+version: "v1.0.0"
+date-released: 2026-12-14
+license: Apache-2.0
+references:
+  - type: article
+    authors:
+      - family-names: Wu
+        given-names: Jian-Ying
+      - family-names: Nguyen
+        given-names: Vinh Phu
+    title: "A length scale insensitive phase-field damage model for brittle fracture"
+    journal: Journal of the Mechanics and Physics of Solids
+    volume: 119
+    start: 20
+    end: 42
+    year: 2018
+    doi: 10.1016/j.jmps.2018.06.006

@@ -1,0 +1,38 @@
+{
+  "freeze": "042ac97adf7e5895347c9816bbe7d58a7b41cfc6",
+  "release": "v1.0.0",
+  "algorithm": "SHA-256 over sorted UTF-8 lines: relative path, two spaces, lowercase file SHA-256, LF. Includes LeanPF.lean, LeanPF/**/*.lean and Test/*.lean.",
+  "frozen_sha256": "96e840b3a0d16cb8b1c24c8eb510c0f81eed5ab8b5b21c17e9c31c7775495427",
+  "release_sha256": "ecec5223c4b7b43e87d97638253e0c977b617e65d2ed7b4b664c7dd96fd8cc6b",
+  "documentation_changes": {
+    "LeanPF/PhaseField/WidthExample.lean": {
+      "frozen": "61f60a87a8c7c9b88c773d90e53a7d9cd1c7d0198a0a9a584b1996336a1f7afc",
+      "release": "1c4634d630cfd9e7712ba3c33e140277ed7dd7071797be46f1af8db9b728afb4"
+    },
+    "LeanPF/PlaneStress/FreeRankine.lean": {
+      "frozen": "58a046a770da7ab7ba1b6783518fde36f388468ebfbd8f39f2a97170fc865bf4",
+      "release": "e1f7094ddec6167dbe9cb9fe31e6e13c38c42848cb792ea127ecf8d0ac8d7991"
+    },
+    "LeanPF/Wu2018/Constitutive.lean": {
+      "frozen": "3878dd63b1265329f7652916e08a307581f6370ef4ccc2e084ad6f3e2df11a5a",
+      "release": "9f4db867be6248a1911db97fb0d647e02bb03cd70fdc9139a513beac95289b1a"
+    },
+    "LeanPF/Wu2018/Profile.lean": {
+      "frozen": "f22dfd585edd28a7f1f3efae5f45236af002bc78253ede36c9fcb897492abc7d",
+      "release": "466b9a875c3b229009ac2c10bb6f369cb83b706b195028553d70edfe3edd0791"
+    }
+  },
+  "kernel": {
+    "records": 2137,
+    "distinct": 2124,
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparison": "Identical declaration names, universe parameters, types, available values including proofs, transitive axioms and typed reference graph.",
+    "expression_stream_sha256": "ae4a975ca9969608e0404a58cc2894cddf43a0651543b2c0818a1df786ea2321",
+    "graph_sha256": "e9e179dcae32d18395d12bd4f5bcc6adb128fb5072e4b8927f30f7aca54c5c4b",
+    "index_sha256": "d36fabf2c33dcfda9a67231772860f9bb928f34b15affc6df32131f3798e579f"
+  }
+}

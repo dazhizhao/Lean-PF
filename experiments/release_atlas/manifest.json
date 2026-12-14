@@ -1,0 +1,2784 @@
+{
+  "title": "Lean-PF numerical data",
+  "version": "v1.0.0",
+  "license": "CC BY 4.0 for original numerical data by Dazhi Zhao, https://creativecommons.org/licenses/by/4.0/",
+  "source_version": "v1.0.0",
+  "math_freeze": "042ac97adf7e5895347c9816bbe7d58a7b41cfc6",
+  "parameters": "E0: Young’s modulus, Gf: prescribed fracture energy, ft: tensile strength, b: regularization length, m or d0: central damage, z=1-m, H=pi/(2N) in E03. E01 to E04 are normalized. E05 uses mm, MPa and N for unit thickness.",
+  "libraries": {
+    "Python": "3.12.13",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-fem": "12.0.2",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "E01": {
+    "source": "Normalized linear single-band response and single-jump energies. The power paths illustrate the scaling classification.",
+    "material": {
+      "E0": 1,
+      "Gf": 1,
+      "ft": 1,
+      "l_ch": 1,
+      "A_star": 0.6366197723675814
+    },
+    "file": "data/E01.npz",
+    "axes": "damage[b,m,x] shared by both groups. x in units of l_ch. a0,peak,wc,area[group,b]. w,traction[group,b,phase], w_m,traction_m[group,b,m]. Phase = central damage including both continuous endpoint extensions. Trapezoidal area.",
+    "groups": [
+      "calibrated",
+      "fixed at b=0.2"
+    ],
+    "paths": [
+      "a0 proportional to b^(-1/2)",
+      "b^(-1)",
+      "b^(-3/2)",
+      "decaying alternating correction",
+      "persistent alternating correction"
+    ],
+    "scaling": "Power paths anchored at b=l_ch. ratio=A/A_star, A and path_peak[path,n]. surface[path,n,opening], surface_w1 at w=1. Curves plot 0<=w<=3 for n=16 plus n=15 for the persistent case.",
+    "unit_opening_limits": [
+      1,
+      0.75,
+      0,
+      0.75,
+      {
+        "odd": 0.914213562373095,
+        "even": 0.6498299142610595
+      }
+    ]
+  },
+  "E02": {
+    "file": "data/E02.npz",
+    "source": "Inverse reconstruction with alpha=2d-d². Orders below one are a geometric extension only.",
+    "quadrature": "y²=z²+(1-z²)sin²(t), log u=-log1p((1-z²)sin²(t)/z²). Integrate sqrt(expm1(log u)/expm1(p log u)) using 8 Gauss points on each of 2048 intervals. Cubic spline for t(X). 4096 intervals in spot checks.",
+    "axes": "width[p,m]=B/b (B is half width). damage[p,m,x_b]. increment and healing[p,step,x_b] from m[j] to m[j+1]. Healing threshold -1e-12. right_bounds inclusive nonnegative x indices, reflect for left. -1 pair for empty. healing_max per step on sampled grid, healing_index meaningful only for nonzero maximum. Map columns p=0.5,1,2, dashed support, increments at midpoints."
+  },
+  "E03": {
+    "files": [
+      "data/E03.npz",
+      "data/E03.json"
+    ],
+    "source": "Level A reconstruction and Level C coupled equilibria. Evaluate derivatives at fixed N.",
+    "Level_A": "Normalized exact compliance integral of interpolated P1 integrity. Grid arrays [N,z]. Wz=dW/dz. sign of Wz. abs0,abs1 and rel0,rel1 relative to 1-z and -1. Leading terms -H²/(16z²), H²/(8z³) require z->0,H/z->0. scaled0,scaled1 divide signed errors by H²/z²,H²/z³. Paths report these as c0,c1. One cell exact by identity, excluded from refinement.",
+    "precision": "IEEE binary64 epsilon 2.220446049250313e-16. State from angular defect through degree 25, derivative from rationalized Eq. 8. Independent mpmath 75 digit original sum with imaginary increment 1e-30, signed errors relative to exact law. Both error maps use the same logarithmic color scale.",
+    "fixed_U": "lambda=.95, g=1. U=.95*z+W_N at z=H^(2/3), held fixed for each partial derivative. Split at fold, brentq root xtol 1e-15, fold 1e-16. dg implicit and fd from re-solved branches. Continuous and small root limits 20 and -40/3.",
+    "model_C": "Independent P1 displacements and damage, symmetric fixed front, L/b=pi, lambda=.5, a0=4g, 12 Gauss nodes per cell. U=.95, obs=.11, g=1. Loss half squared normalized stress residual. Step .2. Joint solve tol 1e-11, residual <=1e-9. base, after and fit include mixed solves and adjoints. true_J1 is continuum loss at the discrete update. Sign error at N=32 is due to the residual."
+  },
+  "E04": {
+    "files": [
+      "data/E04.npz",
+      "data/E04.json"
+    ],
+    "source": "D is total window width. T=D/b. For finite k=.95, end_gap is normalized total displacement. At k=1, s is normalized opening. Recompute all 36 finite and 78 limit cases from the common solver.",
+    "axes": "T=D/b uses total width. Normalized energy in units Gf and traction in units f_A. energy,traction,beta,hardening[T_pi,s]. beta=pi placeholder on the linear boundary. Brent xtol 1e-14. Peak and work use exact extrema and endpoint. damage[profile_T_pi,profile_s,x_b] from elliptical arc or full Wu band. Peaks overlay from direct analytical parametrization.",
+    "solver": "k=1 exact element compliance condensation, N cells across window. Two independent initial integrity arrays in order 1-.3(1-t²), .15+.85|t| on [-1,1]. L-BFGS-B maxls 80, maxiter 3500, ftol 1e-15, gtol 1e-10, maxcor 16, bounds [1e-8,1]. Newton with exact Hessian, target 1e-12, acceptance projected infinity norm <=1e-9, positive minimum eigenvalue and interior solution. Additional s/peak_s=.9,1,1.1 for T/pi=.4 and .49.",
+    "starts": [
+      "normalized energy",
+      "traction ratio",
+      "projected residual",
+      "minimum integrity",
+      "minimum Hessian eigenvalue",
+      "L-BFGS-B termination before Newton"
+    ],
+    "fields": "limit rows store both starts plus lower energy candidate. gap and traction_error are signed numerical minus analytical. start_gap and start_dp are absolute discrepancies.",
+    "recovery": "Archive: six initial failures followed by verified retries. Recomputations reject zero compliance and retry with an inset for the line search and damped Newton steps on the original equations.",
+    "accepted": {
+      "count": 78,
+      "retried": 6,
+      "max_residual": 5.115352585960409e-14,
+      "min_eig": 0.02287130971291576,
+      "max_start_gap": 2.220446049250313e-16
+    }
+  },
+  "E05": {
+    "directory": "data/E05",
+    "source": "18 hybrid Rankine paths. L and H denote full length and height (mm) in E05 files. H here is unrelated to the E03 mesh ratio. Prescribed center damage, nodal obstacle from the last accepted step. Axial sliding grips with intact ends, free or transversely restrained sides. Full residuals independently assembled after reflection.",
+    "material": {
+      "E_MPa": 30000,
+      "ft_MPa": 3,
+      "Gf_N_mm": 0.008,
+      "length_mm": 200,
+      "thickness_mm": 1
+    },
+    "files": "Case letter and half band N identify the path JSON. ny_half counts transverse cells on half height. steps record convergence, actual full_nx/full_ny and relative filenames at .5 and .8. Shared mesh by b,H,N. Coordinates and displacements in mm, zero-based Q1 connectivity. node_id[ix,iy] indexes flat nodal fields. Nine integration points per cell, mesh cell order, gauss_x, gauss_y, weight in mm². d, lower and delta_d=d-D_z nodal. xx,yy,xy,major nominal in MPa, major is the larger in-plane eigenvalue. force_N shape [2,nodes] includes reactions, free_rows are flattened displacement indices. Rd normalized, kkt on phase_mask.",
+    "tolerance": "Original Newton merit <2e-9, up to 32 iterations. Ru=max free force/(ft*modeled height), KKT=max abs min(d-lower,Rd), Rd scaled by 2Gf/(pi*b) and lumped nodal area. Full domain acceptance <1e-8. lift_d05 is an analytical probe only, including an intentionally incompatible free candidate.",
+    "response": "w_mm=delta_mm-intact_compliance*T_MPa with matching FE grips. s=T_MPa/ft, w_wc=w_mm/(2Gf/ft). area_G trapezoidal traction work / Gf through d0=.80 only. dissipation_G subtracts storage. analytical.json gives complete restrained laws. A free nu=0 is the shared control. No general free-edge law inferred.",
+    "preview": "The combined figure compares B64 and C64 at central damage 0.8, b=5 mm and full height 10 mm. Shear is a nine-point weighted element average, damage difference is nodal. Traction curves use A/B/I and A/C/H.",
+    "recovery": "F64 initial .05 and .025 solves hit the iteration cap. See F64.json events. N=32 equilibrium bilinearly interpolated as initial guess only at .05. Original fine equations solved with zero starting history, then standard continuation. Other paths used the standard predictor.",
+    "grid": {
+      "A32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.0,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "A64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.0,
+        "bc": "free",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "B32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "confined",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "B64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "confined",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "C32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "C64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "D32": {
+        "n": 32,
+        "b": 10.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 11,
+        "hy_b": 0.045454545454545456,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 1.6976527263135504
+      },
+      "D64": {
+        "n": 64,
+        "b": 10.0,
+        "H": 10.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.023809523809523808,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 1.6976527263135504
+      },
+      "E32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 5.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 11,
+        "hy_b": 0.045454545454545456,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "E64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 5.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.023809523809523808,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "F32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 20.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 41,
+        "hy_b": 0.04878048780487805,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "F64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 20.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 82,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "G32": {
+        "n": 32,
+        "b": 10.0,
+        "H": 20.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 1.6976527263135504
+      },
+      "G64": {
+        "n": 64,
+        "b": 10.0,
+        "H": 20.0,
+        "nu": 0.2,
+        "bc": "free",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 1.6976527263135504
+      },
+      "H32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.4,
+        "bc": "free",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "H64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.4,
+        "bc": "free",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      },
+      "I32": {
+        "n": 32,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.4,
+        "bc": "confined",
+        "ny_half": 21,
+        "hy_b": 0.047619047619047616,
+        "gauss": 3,
+        "h_b": 0.04908738521234052,
+        "a0": 3.3953054526271007
+      },
+      "I64": {
+        "n": 64,
+        "b": 5.0,
+        "H": 10.0,
+        "nu": 0.4,
+        "bc": "confined",
+        "ny_half": 41,
+        "hy_b": 0.024390243902439025,
+        "gauss": 3,
+        "h_b": 0.02454369260617026,
+        "a0": 3.3953054526271007
+      }
+    },
+    "accepted": {
+      "steps": 180,
+      "snapshots": 36,
+      "Ru": 5.496628401996159e-10,
+      "KKT": 1.8768938750599463e-09,
+      "full_Ru": 1.0724673156926185e-12,
+      "full_KKT": 6.987216224932071e-10,
+      "full_center": 1.1020087638084602e-10,
+      "full_reaction_error": 2.220446049250313e-16
+    }
+  },
+  "files": {
+    "data/E01.npz": {
+      "sha256": "4416d7593dc6248e8415ba36962edcb7b67fc077ebbf06c276d0742a862d135f",
+      "bytes": 344287,
+      "arrays": {
+        "b": [
+          4
+        ],
+        "m": [
+          3
+        ],
+        "x": [
+          2001
+        ],
+        "damage": [
+          4,
+          3,
+          2001
+        ],
+        "a0": [
+          2,
+          4
+        ],
+        "peak": [
+          2,
+          4
+        ],
+        "wc": [
+          2,
+          4
+        ],
+        "phase": [
+          501
+        ],
+        "w": [
+          2,
+          4,
+          501
+        ],
+        "traction": [
+          2,
+          4,
+          501
+        ],
+        "w_m": [
+          2,
+          4,
+          3
+        ],
+        "traction_m": [
+          2,
+          4,
+          3
+        ],
+        "area": [
+          2,
+          4
+        ],
+        "n": [
+          16
+        ],
+        "bn": [
+          16
+        ],
+        "ratio": [
+          5,
+          16
+        ],
+        "A": [
+          5,
+          16
+        ],
+        "path_peak": [
+          5,
+          16
+        ],
+        "opening": [
+          1002
+        ],
+        "surface": [
+          5,
+          16,
+          1002
+        ],
+        "surface_w1": [
+          5,
+          16
+        ]
+      }
+    },
+    "data/E02.npz": {
+      "sha256": "a96fecae8f97ec140fd09d704aeec318a11381bf6f50873d4671a2ab8b4e0ece",
+      "bytes": 6044453,
+      "arrays": {
+        "x_b": [
+          1801
+        ],
+        "p": [
+          5
+        ],
+        "m": [
+          97
+        ],
+        "width": [
+          5,
+          97
+        ],
+        "damage": [
+          5,
+          97,
+          1801
+        ],
+        "increment": [
+          5,
+          96,
+          1801
+        ],
+        "healing": [
+          5,
+          96,
+          1801
+        ],
+        "right_bounds": [
+          5,
+          96,
+          2
+        ],
+        "healing_max": [
+          5,
+          96
+        ],
+        "healing_index": [
+          5,
+          96
+        ]
+      }
+    },
+    "data/E03.json": {
+      "sha256": "1f56f6d065882ddb321f75326b7391774dd6a0b81ff2cedb1e89e6aca3c2e245",
+      "bytes": 40127
+    },
+    "data/E03.npz": {
+      "sha256": "ca5b9b043a8f33f9fedbce31fa4b95ba8c85791db2f9132edfee6dd2eda1645b",
+      "bytes": 109023,
+      "arrays": {
+        "N": [
+          16
+        ],
+        "H": [
+          16
+        ],
+        "z": [
+          101
+        ],
+        "W": [
+          16,
+          101
+        ],
+        "Wz": [
+          16,
+          101
+        ],
+        "sign": [
+          16,
+          101
+        ],
+        "abs0": [
+          16,
+          101
+        ],
+        "abs1": [
+          16,
+          101
+        ],
+        "rel0": [
+          16,
+          101
+        ],
+        "rel1": [
+          16,
+          101
+        ],
+        "leading0": [
+          16,
+          101
+        ],
+        "leading1": [
+          16,
+          101
+        ],
+        "scaled0": [
+          16,
+          101
+        ],
+        "scaled1": [
+          16,
+          101
+        ]
+      }
+    },
+    "data/E04.json": {
+      "sha256": "d52fe4567d5cbf9adc3767bcd216a3afef3f52578d6a775b7291ad7439918877",
+      "bytes": 94500
+    },
+    "data/E04.npz": {
+      "sha256": "14d494cac05647cdaf61f3c8c05c29056271aee2fc86b561dc0d59d910e24266",
+      "bytes": 3079343,
+      "arrays": {
+        "T_pi": [
+          271
+        ],
+        "s": [
+          501
+        ],
+        "energy": [
+          271,
+          501
+        ],
+        "traction": [
+          271,
+          501
+        ],
+        "beta": [
+          271,
+          501
+        ],
+        "hardening": [
+          271,
+          501
+        ],
+        "peak": [
+          271
+        ],
+        "peak_s": [
+          271
+        ],
+        "work": [
+          271
+        ],
+        "x_b": [
+          1701
+        ],
+        "profile_T_pi": [
+          4
+        ],
+        "profile_s": [
+          3
+        ],
+        "damage": [
+          4,
+          3,
+          1701
+        ]
+      }
+    },
+    "data/E05/A32.json": {
+      "sha256": "4cf92cb370b72c0d8026d517d3b0f50a89700ef4719437cf3d5678466d13e835",
+      "bytes": 17459
+    },
+    "data/E05/A32_d50.npz": {
+      "sha256": "5bc57da28c6c8a68de3ed071bb7c9fad33f22ba7a7afc4b412e72d88e47dc210",
+      "bytes": 770202,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/A32_d80.npz": {
+      "sha256": "d4013fb3b15ad5da92cb14f6146895fdfff9265108e16314d15873b30d7e8efe",
+      "bytes": 803429,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/A64.json": {
+      "sha256": "82ef059b0d44036c776e19ba6f6e8eb6c41a2f53543438996311db7a9632647b",
+      "bytes": 17407
+    },
+    "data/E05/A64_d50.npz": {
+      "sha256": "99ff0513f5887183e978c9df0176f74406998ee28d6f22e5d47700557c589f04",
+      "bytes": 2466998,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/A64_d80.npz": {
+      "sha256": "d2a68592c17358f82ad45f2f10abf1ab37fb7145316c0ed1a38ac8f1b6957613",
+      "bytes": 2537155,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/B32.json": {
+      "sha256": "b90f82740a31f26309083fa15643383dad79ba7113760625c0f59b49dbd99421",
+      "bytes": 17266
+    },
+    "data/E05/B32_d50.npz": {
+      "sha256": "082068c3eb2ed6cb9429838a08d437b0ebd9de65f4d955aa0cb4562129ceef84",
+      "bytes": 743579,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11254
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/B32_d80.npz": {
+      "sha256": "aac0541305e9bcc256eeab37df78e114c7198b92f711005692d5235ad8530601",
+      "bytes": 800525,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11254
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/B64.json": {
+      "sha256": "937dc92055318e686c0c90d4bb7d1d6a88824241f4df174bb2911e535301130d",
+      "bytes": 17356
+    },
+    "data/E05/B64_d50.npz": {
+      "sha256": "817efd978edc4eb9e1e47dbd975a212aea3c07f3430724671a076d4bf98c25dc",
+      "bytes": 2405763,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34110
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/B64_d80.npz": {
+      "sha256": "e03e069154945706c5eef3de58d17a1ea7c3268fa549d598c18f9129184f5a03",
+      "bytes": 2530137,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34110
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/C32.json": {
+      "sha256": "a730222a4c55783a6812d7858e3d0382722cab96bdbbbf8e8285d59ebae51c1f",
+      "bytes": 17224
+    },
+    "data/E05/C32_d50.npz": {
+      "sha256": "427c9664d14bc4862acd312e3cb09c6d384f1a92a3758230435ae272ea091f43",
+      "bytes": 1206190,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/C32_d80.npz": {
+      "sha256": "99b912a9fb11ebb877b01259752d58bc7863913834ae4add7b3cbff9aa43ac90",
+      "bytes": 1233169,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/C64.json": {
+      "sha256": "c77bf351e8df52a972bf73a0d139f9b3707a7b874f7feb477c0c71b516ffd6ca",
+      "bytes": 17212
+    },
+    "data/E05/C64_d50.npz": {
+      "sha256": "7c73404f6f0fba97d9793c7f9cd4da0377f4b5f39f3a1cf858ff415c43fa7eda",
+      "bytes": 3894350,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/C64_d80.npz": {
+      "sha256": "36f19dd13a006517e7b6f0fc876dc196450152b4f4d2f42c5b261136f0ad203e",
+      "bytes": 3960051,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/D32.json": {
+      "sha256": "bf672e0183166ff67ef8bb2ff1a28080f37dd136d6da211237deeae17290a46f",
+      "bytes": 17251
+    },
+    "data/E05/D32_d50.npz": {
+      "sha256": "95e30345d37447e824fd448c7864bd30f61ad28e5a78fa079e2c95a0d953ce71",
+      "bytes": 569910,
+      "arrays": {
+        "ux_mm": [
+          2829
+        ],
+        "uy_mm": [
+          2829
+        ],
+        "d": [
+          2829
+        ],
+        "lower": [
+          2829
+        ],
+        "delta_d": [
+          2829
+        ],
+        "xx": [
+          24156
+        ],
+        "yy": [
+          24156
+        ],
+        "xy": [
+          24156
+        ],
+        "major": [
+          24156
+        ],
+        "force_N": [
+          2,
+          2829
+        ],
+        "free_rows": [
+          5612
+        ],
+        "Rd": [
+          2829
+        ],
+        "kkt": [
+          2783
+        ],
+        "phase_mask": [
+          2829
+        ]
+      }
+    },
+    "data/E05/D32_d80.npz": {
+      "sha256": "e1d2c4c1a9efd46cbb55e1e9f1ec496daf5f05221219133eb77365897d3612f6",
+      "bytes": 575610,
+      "arrays": {
+        "ux_mm": [
+          2829
+        ],
+        "uy_mm": [
+          2829
+        ],
+        "d": [
+          2829
+        ],
+        "lower": [
+          2829
+        ],
+        "delta_d": [
+          2829
+        ],
+        "xx": [
+          24156
+        ],
+        "yy": [
+          24156
+        ],
+        "xy": [
+          24156
+        ],
+        "major": [
+          24156
+        ],
+        "force_N": [
+          2,
+          2829
+        ],
+        "free_rows": [
+          5612
+        ],
+        "Rd": [
+          2829
+        ],
+        "kkt": [
+          2783
+        ],
+        "phase_mask": [
+          2829
+        ]
+      }
+    },
+    "data/E05/D64.json": {
+      "sha256": "7440d5c6eb482e09f2f8f56c6d0ec12991ee5ce7202c018a34eb057898dfed81",
+      "bytes": 17281
+    },
+    "data/E05/D64_d50.npz": {
+      "sha256": "a3d5d2b5fca20d9aee599c6d4e129fe0920ffe4ea03ef1577c1cf65a6e1fe4de",
+      "bytes": 1840104,
+      "arrays": {
+        "ux_mm": [
+          8385
+        ],
+        "uy_mm": [
+          8385
+        ],
+        "d": [
+          8385
+        ],
+        "lower": [
+          8385
+        ],
+        "delta_d": [
+          8385
+        ],
+        "xx": [
+          73332
+        ],
+        "yy": [
+          73332
+        ],
+        "xy": [
+          73332
+        ],
+        "major": [
+          73332
+        ],
+        "force_N": [
+          2,
+          8385
+        ],
+        "free_rows": [
+          16684
+        ],
+        "Rd": [
+          8385
+        ],
+        "kkt": [
+          8299
+        ],
+        "phase_mask": [
+          8385
+        ]
+      }
+    },
+    "data/E05/D64_d80.npz": {
+      "sha256": "4032dd64bf2a26e1b389f176f9e7b52409f708028614fa00e99794a4c46c5fd4",
+      "bytes": 1860119,
+      "arrays": {
+        "ux_mm": [
+          8385
+        ],
+        "uy_mm": [
+          8385
+        ],
+        "d": [
+          8385
+        ],
+        "lower": [
+          8385
+        ],
+        "delta_d": [
+          8385
+        ],
+        "xx": [
+          73332
+        ],
+        "yy": [
+          73332
+        ],
+        "xy": [
+          73332
+        ],
+        "major": [
+          73332
+        ],
+        "force_N": [
+          2,
+          8385
+        ],
+        "free_rows": [
+          16684
+        ],
+        "Rd": [
+          8385
+        ],
+        "kkt": [
+          8299
+        ],
+        "phase_mask": [
+          8385
+        ]
+      }
+    },
+    "data/E05/E32.json": {
+      "sha256": "8cc68c9d91c7a46e9993aa85b0090eb920100b922093e7f9a3a6be923a4936e5",
+      "bytes": 17247
+    },
+    "data/E05/E32_d50.npz": {
+      "sha256": "d4609a7106883db514e017c3b7e0cbcd33e35650adf9b4e7f5401e4dcbe40bb0",
+      "bytes": 602980,
+      "arrays": {
+        "ux_mm": [
+          3105
+        ],
+        "uy_mm": [
+          3105
+        ],
+        "d": [
+          3105
+        ],
+        "lower": [
+          3105
+        ],
+        "delta_d": [
+          3105
+        ],
+        "xx": [
+          26532
+        ],
+        "yy": [
+          26532
+        ],
+        "xy": [
+          26532
+        ],
+        "major": [
+          26532
+        ],
+        "force_N": [
+          2,
+          3105
+        ],
+        "free_rows": [
+          6164
+        ],
+        "Rd": [
+          3105
+        ],
+        "kkt": [
+          3059
+        ],
+        "phase_mask": [
+          3105
+        ]
+      }
+    },
+    "data/E05/E32_d80.npz": {
+      "sha256": "4e01f79ea76caf394132dc40a29bc0d5a66b4ab84bcc0a912a8fa7e5cc14e971",
+      "bytes": 612363,
+      "arrays": {
+        "ux_mm": [
+          3105
+        ],
+        "uy_mm": [
+          3105
+        ],
+        "d": [
+          3105
+        ],
+        "lower": [
+          3105
+        ],
+        "delta_d": [
+          3105
+        ],
+        "xx": [
+          26532
+        ],
+        "yy": [
+          26532
+        ],
+        "xy": [
+          26532
+        ],
+        "major": [
+          26532
+        ],
+        "force_N": [
+          2,
+          3105
+        ],
+        "free_rows": [
+          6164
+        ],
+        "Rd": [
+          3105
+        ],
+        "kkt": [
+          3059
+        ],
+        "phase_mask": [
+          3105
+        ]
+      }
+    },
+    "data/E05/E64.json": {
+      "sha256": "4c141cab40fece040f4ce71a93e427c8e6230610dee35e1aa296745a30cfc1cc",
+      "bytes": 17201
+    },
+    "data/E05/E64_d50.npz": {
+      "sha256": "dd5ff4c58b6ea0423420a89ec6cdbe8e9ee8bdfab0e6459fc45522fdf40b09e0",
+      "bytes": 1922658,
+      "arrays": {
+        "ux_mm": [
+          8987
+        ],
+        "uy_mm": [
+          8987
+        ],
+        "d": [
+          8987
+        ],
+        "lower": [
+          8987
+        ],
+        "delta_d": [
+          8987
+        ],
+        "xx": [
+          78624
+        ],
+        "yy": [
+          78624
+        ],
+        "xy": [
+          78624
+        ],
+        "major": [
+          78624
+        ],
+        "force_N": [
+          2,
+          8987
+        ],
+        "free_rows": [
+          17888
+        ],
+        "Rd": [
+          8987
+        ],
+        "kkt": [
+          8901
+        ],
+        "phase_mask": [
+          8987
+        ]
+      }
+    },
+    "data/E05/E64_d80.npz": {
+      "sha256": "8843e6564cd58715ddd04991bc6bb124f49db5fc7fe6c3d29ac5fbe466ba5e38",
+      "bytes": 1953921,
+      "arrays": {
+        "ux_mm": [
+          8987
+        ],
+        "uy_mm": [
+          8987
+        ],
+        "d": [
+          8987
+        ],
+        "lower": [
+          8987
+        ],
+        "delta_d": [
+          8987
+        ],
+        "xx": [
+          78624
+        ],
+        "yy": [
+          78624
+        ],
+        "xy": [
+          78624
+        ],
+        "major": [
+          78624
+        ],
+        "force_N": [
+          2,
+          8987
+        ],
+        "free_rows": [
+          17888
+        ],
+        "Rd": [
+          8987
+        ],
+        "kkt": [
+          8901
+        ],
+        "phase_mask": [
+          8987
+        ]
+      }
+    },
+    "data/E05/F32.json": {
+      "sha256": "71f3db5d59c364b796e612d6f91f2a5d0abeb18d01ac02820b6120ad34c5feff",
+      "bytes": 17195
+    },
+    "data/E05/F32_d50.npz": {
+      "sha256": "9a162060c7de8c1a54d91a0c0e774868e5060ed41607da5bc5dcf250255f9756",
+      "bytes": 2509669,
+      "arrays": {
+        "ux_mm": [
+          11205
+        ],
+        "uy_mm": [
+          11205
+        ],
+        "d": [
+          11205
+        ],
+        "lower": [
+          11205
+        ],
+        "delta_d": [
+          11205
+        ],
+        "xx": [
+          98892
+        ],
+        "yy": [
+          98892
+        ],
+        "xy": [
+          98892
+        ],
+        "major": [
+          98892
+        ],
+        "force_N": [
+          2,
+          11205
+        ],
+        "free_rows": [
+          22244
+        ],
+        "Rd": [
+          11205
+        ],
+        "kkt": [
+          11039
+        ],
+        "phase_mask": [
+          11205
+        ]
+      }
+    },
+    "data/E05/F32_d80.npz": {
+      "sha256": "4489938c4398b33e9196672a25da6ee442aac892b360907cec49abb7f97071e3",
+      "bytes": 2526063,
+      "arrays": {
+        "ux_mm": [
+          11205
+        ],
+        "uy_mm": [
+          11205
+        ],
+        "d": [
+          11205
+        ],
+        "lower": [
+          11205
+        ],
+        "delta_d": [
+          11205
+        ],
+        "xx": [
+          98892
+        ],
+        "yy": [
+          98892
+        ],
+        "xy": [
+          98892
+        ],
+        "major": [
+          98892
+        ],
+        "force_N": [
+          2,
+          11205
+        ],
+        "free_rows": [
+          22244
+        ],
+        "Rd": [
+          11205
+        ],
+        "kkt": [
+          11039
+        ],
+        "phase_mask": [
+          11205
+        ]
+      }
+    },
+    "data/E05/F64.json": {
+      "sha256": "9f0cd52403afbc43c1ebd4da0f826d4b36a81095c88f920ba45761e009e595d1",
+      "bytes": 18397
+    },
+    "data/E05/F64_d50.npz": {
+      "sha256": "6e12602829faf30bf256a73ff2e356287338f7bce35e57ed3f5492db93213e30",
+      "bytes": 8151735,
+      "arrays": {
+        "ux_mm": [
+          34485
+        ],
+        "uy_mm": [
+          34485
+        ],
+        "d": [
+          34485
+        ],
+        "lower": [
+          34485
+        ],
+        "delta_d": [
+          34485
+        ],
+        "xx": [
+          307008
+        ],
+        "yy": [
+          307008
+        ],
+        "xy": [
+          307008
+        ],
+        "major": [
+          307008
+        ],
+        "force_N": [
+          2,
+          34485
+        ],
+        "free_rows": [
+          68640
+        ],
+        "Rd": [
+          34485
+        ],
+        "kkt": [
+          34155
+        ],
+        "phase_mask": [
+          34485
+        ]
+      }
+    },
+    "data/E05/F64_d80.npz": {
+      "sha256": "c1c5ea58433710c18340e5b869c7bfe1489e5a1cb9ba0eba7566d0a9b6e7a3f7",
+      "bytes": 8259387,
+      "arrays": {
+        "ux_mm": [
+          34485
+        ],
+        "uy_mm": [
+          34485
+        ],
+        "d": [
+          34485
+        ],
+        "lower": [
+          34485
+        ],
+        "delta_d": [
+          34485
+        ],
+        "xx": [
+          307008
+        ],
+        "yy": [
+          307008
+        ],
+        "xy": [
+          307008
+        ],
+        "major": [
+          307008
+        ],
+        "force_N": [
+          2,
+          34485
+        ],
+        "free_rows": [
+          68640
+        ],
+        "Rd": [
+          34485
+        ],
+        "kkt": [
+          34155
+        ],
+        "phase_mask": [
+          34485
+        ]
+      }
+    },
+    "data/E05/G32.json": {
+      "sha256": "5fae114e43d2830c22e4be651bead2e902c8d8412737f003cc410a54e49ae467",
+      "bytes": 17251
+    },
+    "data/E05/G32_d50.npz": {
+      "sha256": "a200c6be7027d5087b63b4a7927444339f406df28aadf4b75365e87d0f7d9a03",
+      "bytes": 1133186,
+      "arrays": {
+        "ux_mm": [
+          5289
+        ],
+        "uy_mm": [
+          5289
+        ],
+        "d": [
+          5289
+        ],
+        "lower": [
+          5289
+        ],
+        "delta_d": [
+          5289
+        ],
+        "xx": [
+          46116
+        ],
+        "yy": [
+          46116
+        ],
+        "xy": [
+          46116
+        ],
+        "major": [
+          46116
+        ],
+        "force_N": [
+          2,
+          5289
+        ],
+        "free_rows": [
+          10492
+        ],
+        "Rd": [
+          5289
+        ],
+        "kkt": [
+          5203
+        ],
+        "phase_mask": [
+          5289
+        ]
+      }
+    },
+    "data/E05/G32_d80.npz": {
+      "sha256": "b9ec89572d03c9a5494b1a24bd07fce151af7b8a7c493b5f6b151bd222f4e451",
+      "bytes": 1147519,
+      "arrays": {
+        "ux_mm": [
+          5289
+        ],
+        "uy_mm": [
+          5289
+        ],
+        "d": [
+          5289
+        ],
+        "lower": [
+          5289
+        ],
+        "delta_d": [
+          5289
+        ],
+        "xx": [
+          46116
+        ],
+        "yy": [
+          46116
+        ],
+        "xy": [
+          46116
+        ],
+        "major": [
+          46116
+        ],
+        "force_N": [
+          2,
+          5289
+        ],
+        "free_rows": [
+          10492
+        ],
+        "Rd": [
+          5289
+        ],
+        "kkt": [
+          5203
+        ],
+        "phase_mask": [
+          5289
+        ]
+      }
+    },
+    "data/E05/G64.json": {
+      "sha256": "22269a5c12b599ba90f9c1afb20cc0cb0a93462344cb62e32ab1332db5b6b67e",
+      "bytes": 17200
+    },
+    "data/E05/G64_d50.npz": {
+      "sha256": "175622f8e808960787d7c80d5374e0e79ee59ed1a448ae1204535c1754234f27",
+      "bytes": 3730692,
+      "arrays": {
+        "ux_mm": [
+          16185
+        ],
+        "uy_mm": [
+          16185
+        ],
+        "d": [
+          16185
+        ],
+        "lower": [
+          16185
+        ],
+        "delta_d": [
+          16185
+        ],
+        "xx": [
+          143172
+        ],
+        "yy": [
+          143172
+        ],
+        "xy": [
+          143172
+        ],
+        "major": [
+          143172
+        ],
+        "force_N": [
+          2,
+          16185
+        ],
+        "free_rows": [
+          32204
+        ],
+        "Rd": [
+          16185
+        ],
+        "kkt": [
+          16019
+        ],
+        "phase_mask": [
+          16185
+        ]
+      }
+    },
+    "data/E05/G64_d80.npz": {
+      "sha256": "a4dfe8592c42fa92a413b01ad45fab28011bf8462c244ea5c446e9406eaa3d6f",
+      "bytes": 3780780,
+      "arrays": {
+        "ux_mm": [
+          16185
+        ],
+        "uy_mm": [
+          16185
+        ],
+        "d": [
+          16185
+        ],
+        "lower": [
+          16185
+        ],
+        "delta_d": [
+          16185
+        ],
+        "xx": [
+          143172
+        ],
+        "yy": [
+          143172
+        ],
+        "xy": [
+          143172
+        ],
+        "major": [
+          143172
+        ],
+        "force_N": [
+          2,
+          16185
+        ],
+        "free_rows": [
+          32204
+        ],
+        "Rd": [
+          16185
+        ],
+        "kkt": [
+          16019
+        ],
+        "phase_mask": [
+          16185
+        ]
+      }
+    },
+    "data/E05/H32.json": {
+      "sha256": "7f61a2adb38f7e81c49c8a11580712795b247decfa981229441048039d3d4b01",
+      "bytes": 17200
+    },
+    "data/E05/H32_d50.npz": {
+      "sha256": "41d363336235716c78d7a62fe730585c127971b8edc4435c866c5470eeffb566",
+      "bytes": 1229490,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/H32_d80.npz": {
+      "sha256": "6aa8ecf906ed076b78b66e3af5e45e051ab6c09631c520a68d1f330e6152a958",
+      "bytes": 1237637,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11524
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/H64.json": {
+      "sha256": "bab38bc3a2575de1fee9eabbcbb1009c047c68a58aaf7b622642020a2504ce92",
+      "bytes": 17188
+    },
+    "data/E05/H64_d50.npz": {
+      "sha256": "fd8005323253f18b34080d6a689a828ff4068bf28a9ee0074405a485949ac864",
+      "bytes": 3948863,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/H64_d80.npz": {
+      "sha256": "30ea1026c8eac948a10da963e152f07258c1cdf37287d683a0061689a4fdcc0b",
+      "bytes": 3988986,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34528
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/I32.json": {
+      "sha256": "74466ecbb8c8ce49c76f1f3cb195c504e98ef772bd6138b4ef2e8e0deb27592d",
+      "bytes": 17319
+    },
+    "data/E05/I32_d50.npz": {
+      "sha256": "9b02cecf6a841cf685b7424c1d999d8c6dab1bd8f9bb937eaa213eef4424dbb8",
+      "bytes": 753402,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11254
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/I32_d80.npz": {
+      "sha256": "a8ceda07f44765890a8e6a057bf0fbb633564528fc05b7ee237dd489ed1043e1",
+      "bytes": 800708,
+      "arrays": {
+        "ux_mm": [
+          5805
+        ],
+        "uy_mm": [
+          5805
+        ],
+        "d": [
+          5805
+        ],
+        "lower": [
+          5805
+        ],
+        "delta_d": [
+          5805
+        ],
+        "xx": [
+          50652
+        ],
+        "yy": [
+          50652
+        ],
+        "xy": [
+          50652
+        ],
+        "major": [
+          50652
+        ],
+        "force_N": [
+          2,
+          5805
+        ],
+        "free_rows": [
+          11254
+        ],
+        "Rd": [
+          5805
+        ],
+        "kkt": [
+          5719
+        ],
+        "phase_mask": [
+          5805
+        ]
+      }
+    },
+    "data/E05/I64.json": {
+      "sha256": "022cd6a6ad97f3663081a46979a989e8d622168040645466e5ab4979569f0f65",
+      "bytes": 17262
+    },
+    "data/E05/I64_d50.npz": {
+      "sha256": "213d6007f25411461cc964993b423ecde1b7c5bad680d7aae19db337100fb4c4",
+      "bytes": 2410477,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34110
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/I64_d80.npz": {
+      "sha256": "98fedb6716ca5f1c7be759ea112a3b3f5b604782ae966b7fc7edab22ff98c14e",
+      "bytes": 2537813,
+      "arrays": {
+        "ux_mm": [
+          17347
+        ],
+        "uy_mm": [
+          17347
+        ],
+        "d": [
+          17347
+        ],
+        "lower": [
+          17347
+        ],
+        "delta_d": [
+          17347
+        ],
+        "xx": [
+          153504
+        ],
+        "yy": [
+          153504
+        ],
+        "xy": [
+          153504
+        ],
+        "major": [
+          153504
+        ],
+        "force_N": [
+          2,
+          17347
+        ],
+        "free_rows": [
+          34110
+        ],
+        "Rd": [
+          17347
+        ],
+        "kkt": [
+          17181
+        ],
+        "phase_mask": [
+          17347
+        ]
+      }
+    },
+    "data/E05/analytical.json": {
+      "sha256": "75faa6819d806acb236264f1ddd266806adac04939ce4904aef9f93bc6183677",
+      "bytes": 12010
+    },
+    "data/E05/mesh_b10_H10_N32.npz": {
+      "sha256": "72d4766f168a35072935a52b6150aa0a42d32578f01f01e8d50feda53703908f",
+      "bytes": 34205,
+      "arrays": {
+        "x": [
+          123
+        ],
+        "y": [
+          23
+        ],
+        "nodes": [
+          2829,
+          2
+        ],
+        "cells": [
+          2684,
+          4
+        ],
+        "node_id": [
+          123,
+          23
+        ],
+        "gauss_x": [
+          24156
+        ],
+        "gauss_y": [
+          24156
+        ],
+        "weight": [
+          24156
+        ]
+      }
+    },
+    "data/E05/mesh_b10_H10_N64.npz": {
+      "sha256": "28b85cd044bbd28728e4a821589b097ea4705ae91702395701f96ca4daf27798",
+      "bytes": 109974,
+      "arrays": {
+        "x": [
+          195
+        ],
+        "y": [
+          43
+        ],
+        "nodes": [
+          8385,
+          2
+        ],
+        "cells": [
+          8148,
+          4
+        ],
+        "node_id": [
+          195,
+          43
+        ],
+        "gauss_x": [
+          73332
+        ],
+        "gauss_y": [
+          73332
+        ],
+        "weight": [
+          73332
+        ]
+      }
+    },
+    "data/E05/mesh_b10_H20_N32.npz": {
+      "sha256": "f5fd219c7e353ffb56fc511bdb5cbd3464953bc91ed824140bb41cc3927c070c",
+      "bytes": 58668,
+      "arrays": {
+        "x": [
+          123
+        ],
+        "y": [
+          43
+        ],
+        "nodes": [
+          5289,
+          2
+        ],
+        "cells": [
+          5124,
+          4
+        ],
+        "node_id": [
+          123,
+          43
+        ],
+        "gauss_x": [
+          46116
+        ],
+        "gauss_y": [
+          46116
+        ],
+        "weight": [
+          46116
+        ]
+      }
+    },
+    "data/E05/mesh_b10_H20_N64.npz": {
+      "sha256": "96b96084b4b0c30fbc15bf1f36092d124c2cada6d4e24c6875414390a0bdd2a6",
+      "bytes": 226063,
+      "arrays": {
+        "x": [
+          195
+        ],
+        "y": [
+          83
+        ],
+        "nodes": [
+          16185,
+          2
+        ],
+        "cells": [
+          15908,
+          4
+        ],
+        "node_id": [
+          195,
+          83
+        ],
+        "gauss_x": [
+          143172
+        ],
+        "gauss_y": [
+          143172
+        ],
+        "weight": [
+          143172
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H10_N32.npz": {
+      "sha256": "0a6bbc0e770a324c2c39623c9327adc8a681334a32faf9151f6f83ec868dba48",
+      "bytes": 64290,
+      "arrays": {
+        "x": [
+          135
+        ],
+        "y": [
+          43
+        ],
+        "nodes": [
+          5805,
+          2
+        ],
+        "cells": [
+          5628,
+          4
+        ],
+        "node_id": [
+          135,
+          43
+        ],
+        "gauss_x": [
+          50652
+        ],
+        "gauss_y": [
+          50652
+        ],
+        "weight": [
+          50652
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H10_N64.npz": {
+      "sha256": "3b14cf39f0070bdf48d935ca49409c590763ff8bd628107c8adc68ed695e89f8",
+      "bytes": 244259,
+      "arrays": {
+        "x": [
+          209
+        ],
+        "y": [
+          83
+        ],
+        "nodes": [
+          17347,
+          2
+        ],
+        "cells": [
+          17056,
+          4
+        ],
+        "node_id": [
+          209,
+          83
+        ],
+        "gauss_x": [
+          153504
+        ],
+        "gauss_y": [
+          153504
+        ],
+        "weight": [
+          153504
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H20_N32.npz": {
+      "sha256": "652bf7499e697c6ef2c6a69142bad81e081713602042506c47b83b92ce1920e4",
+      "bytes": 161310,
+      "arrays": {
+        "x": [
+          135
+        ],
+        "y": [
+          83
+        ],
+        "nodes": [
+          11205,
+          2
+        ],
+        "cells": [
+          10988,
+          4
+        ],
+        "node_id": [
+          135,
+          83
+        ],
+        "gauss_x": [
+          98892
+        ],
+        "gauss_y": [
+          98892
+        ],
+        "weight": [
+          98892
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H20_N64.npz": {
+      "sha256": "bc3346a5ac6d076f0a4c31aaa09cfc949e670803df2688648eec3be848bf4454",
+      "bytes": 471712,
+      "arrays": {
+        "x": [
+          209
+        ],
+        "y": [
+          165
+        ],
+        "nodes": [
+          34485,
+          2
+        ],
+        "cells": [
+          34112,
+          4
+        ],
+        "node_id": [
+          209,
+          165
+        ],
+        "gauss_x": [
+          307008
+        ],
+        "gauss_y": [
+          307008
+        ],
+        "weight": [
+          307008
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H5_N32.npz": {
+      "sha256": "f2b390d774f3a7732624b4eca5677d7300458b7feeb54c5f690fce1cb1a10db1",
+      "bytes": 38139,
+      "arrays": {
+        "x": [
+          135
+        ],
+        "y": [
+          23
+        ],
+        "nodes": [
+          3105,
+          2
+        ],
+        "cells": [
+          2948,
+          4
+        ],
+        "node_id": [
+          135,
+          23
+        ],
+        "gauss_x": [
+          26532
+        ],
+        "gauss_y": [
+          26532
+        ],
+        "weight": [
+          26532
+        ]
+      }
+    },
+    "data/E05/mesh_b5_H5_N64.npz": {
+      "sha256": "ad65cdc7c968046f243d0f63c357f73233d4cc8910dc36060ccfbcd486d0c25c",
+      "bytes": 130378,
+      "arrays": {
+        "x": [
+          209
+        ],
+        "y": [
+          43
+        ],
+        "nodes": [
+          8987,
+          2
+        ],
+        "cells": [
+          8736,
+          4
+        ],
+        "node_id": [
+          209,
+          43
+        ],
+        "gauss_x": [
+          78624
+        ],
+        "gauss_y": [
+          78624
+        ],
+        "weight": [
+          78624
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "experiments/ad.py": "386427cac2d1774f9d5170c9c88397e8f736aad5a4f56dc784b2cad18023507a",
+    "experiments/confinement.py": "8efc6f2cba6c9c122d0f70b44294a43fd099f5c321e14af692450d83c346ec15",
+    "experiments/coupled.py": "ae3068d104c7e4a7cbd3bbd02496a677464ae9f858e2bc079c33396e9753eb90",
+    "experiments/endpoint.py": "3058fc6900a52a6cbce17af4a65f5026cab9d6f2af55fdf3ebb49d8701d12c3e",
+    "experiments/layer.py": "bf8e9d65a58c7eaaff25d39d7f6f756855fe4a5ffb6312df3aea0ef8e013184b",
+    "experiments/plane_stress.py": "14ebd5057d96d642f9941ed9de644ad14327e8b1ff8ba945ef2b2b8b2ea4d11a",
+    "experiments/release_atlas/confinement.py": "d6e08ad91a48e4f3a91084f3cd751b4201ad200e63bbfa1a71538dddb388aa51",
+    "experiments/release_atlas/data.py": "78d126104216fe95973aa146ce57c817b6c433f7d2d834bff57742766aed74ac",
+    "experiments/release_atlas/gradients.py": "2ade8e77883b2e1ee9152c0b51f7124007af1527713bab7de856ba07505ee224",
+    "experiments/release_atlas/irreversibility.py": "1cd37189f9fc8ac9f72797600b9305b64f745f833113e79e7909265a1b66d636",
+    "experiments/release_atlas/plane_stress.py": "7c60df946573cd436dd660ad43fee629298947d00d75d3779b4e51e6cb32d6e7",
+    "experiments/release_atlas/plots.py": "7dff89d30a8ebdda3a38a15d6170c7062ee68b34a55770cfa95bafdd4a713d39",
+    "experiments/release_atlas/run.py": "9ace0b182f6654c8f2ab50f3454a59a6ad3140720b7c96f7cf3f499a90dca0e8",
+    "experiments/release_atlas/scaling.py": "5e5cb84bb2b72d9bd82522cc007ca37f51d23ef766c8332e918f8e055b801636",
+    "experiments/stationary.py": "de3c3c7911688f6cfdc9ebd0a333bb38084740cabdd0498dbadb73439abde0f1",
+    "experiments/variants.py": "fd8e92965da167ad35df7ca4a3e6152338734f5c01be0277a5d6c2021651d07e",
+    "uv.lock": "53fc354d3547bfe823258e90948db9de4c18dd09a8bc594563dc86f31def683e"
+  }
+}

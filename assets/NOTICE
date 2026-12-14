@@ -1,0 +1,15 @@
+Lean-PF v1.0.0
+Copyright 2026 Dazhi Zhao
+
+Original scientific figures in figures/ and original numerical data in
+experiments/ and the Lean-PF-data-v1.0.0.zip distribution are licensed
+under the Creative Commons Attribution 4.0 International license.
+https://creativecommons.org/licenses/by/4.0/
+
+Credit Dazhi Zhao, Formalizing Length-Scale Insensitivity in Phase-Field
+Fracture, v1.0.0. Include the license link and indicate any changes.
+
+The proof atlases use the adapted LAMM MIT visualization by Markus J.
+Buehler. See visualization/NOTICE and visualization/LICENSE for the
+Apache-2.0 terms and credits. Third-party material retains its original
+terms. No rights in third-party publications or font software are granted.

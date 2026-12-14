@@ -1,0 +1,921 @@
+{
+  "project": "Lean-PF",
+  "sources": "sources.json",
+  "mapping": [
+    {
+      "id": "M01",
+      "source": "W18 2.7,2.34,2.37",
+      "kind": "Model definition",
+      "scope": "Fixed E,G>0 and positive b,A,f",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.strength_pos",
+        "LeanPF.Wu.calibrated_pos",
+        "LeanPF.Wu.witness"
+      ]
+    },
+    {
+      "id": "M02",
+      "source": "W18 2.38a",
+      "kind": "Constitutive choice",
+      "scope": "Real polynomial, [0,1] damage",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.alpha_zero",
+        "LeanPF.alpha_one",
+        "LeanPF.alpha_monotoneOn",
+        "LeanPF.alpha_mem_Icc",
+        "LeanPF.alpha_hasDerivAt"
+      ]
+    },
+    {
+      "id": "M03",
+      "source": "W18 2.38b; W24 4.32",
+      "kind": "Derived identity",
+      "scope": "A=a1/2>0, excess only below unit damage",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.convention",
+        "LeanPF.Wu.omega_strict",
+        "LeanPF.Wu.compliance",
+        "LeanPF.Wu.phi_hasDerivAt"
+      ]
+    },
+    {
+      "id": "M04",
+      "source": "W17 A.5; W24 4.29",
+      "kind": "Lemma",
+      "scope": "Flat normal section, quadratic geometry",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.normalization",
+        "LeanPF.Wu.normalization_integrable"
+      ]
+    },
+    {
+      "id": "M05",
+      "source": "W18 2.23–25",
+      "kind": "Physical assumption",
+      "scope": "Continuous stress, differentiable interior, zero gradient; symmetric intact exterior",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.uniform_stress",
+        "LeanPF.Wu.Band.extension_eq"
+      ]
+    },
+    {
+      "id": "M06",
+      "source": "W17 B.1–2; W24 3.1",
+      "kind": "Mathematical assumption",
+      "scope": "Active equation, C1 matching, zero edge and slope",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.active_iff",
+        "LeanPF.Wu.Band.balance",
+        "LeanPF.Wu.ActiveBalance.first_integral",
+        "LeanPF.Wu.Band.exterior"
+      ]
+    },
+    {
+      "id": "M07",
+      "source": "W18 2.27",
+      "kind": "Derived identity",
+      "scope": "Positive partial peak, center slope zero, nonnegative stress",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.ActiveBalance.peak",
+        "LeanPF.Wu.Band.traction",
+        "LeanPF.Wu.peak_sup",
+        "LeanPF.Wu.strength_calibrated"
+      ]
+    },
+    {
+      "id": "M08",
+      "source": "W17 3.26; W24 4.33",
+      "kind": "Theorem",
+      "scope": "Partial symmetric single band; uniqueness within class",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.profile_balance",
+        "LeanPF.Wu.profile_is_band",
+        "LeanPF.Wu.ActiveBalance.eq_profile",
+        "LeanPF.Wu.bandProfile_C1"
+      ]
+    },
+    {
+      "id": "M09",
+      "source": "W18 2.36",
+      "kind": "Theorem",
+      "scope": "Interior strictly positive up to first zero",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.ActiveBalance.width",
+        "LeanPF.Wu.ActiveBalance.width_counterexample"
+      ]
+    },
+    {
+      "id": "M10",
+      "source": "W24 3.9,4.34",
+      "kind": "Theorem",
+      "scope": "Fixed center and b, monotone peak",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.bandProfile_order",
+        "LeanPF.Wu.profile_loading_rate"
+      ]
+    },
+    {
+      "id": "M11",
+      "source": "W18 2.25–26",
+      "kind": "Derived identity",
+      "scope": "0<z<1; no residual stiffness",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.Band.excess_integrable",
+        "LeanPF.Wu.opening_integral",
+        "LeanPF.Wu.scaled_integral",
+        "LeanPF.Wu.Band.jump"
+      ]
+    },
+    {
+      "id": "M12",
+      "source": "W18 2.40",
+      "kind": "Theorem",
+      "scope": "Opening evaluated from compliance, fixed E,G and positive f",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.linear_response",
+        "LeanPF.Wu.locus_iff"
+      ]
+    },
+    {
+      "id": "M13",
+      "source": "W18 2.6–7; W24R 3.6",
+      "kind": "Theorem",
+      "scope": "Work under the continuous extension",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.fracture_work",
+        "LeanPF.Wu.surface_integral",
+        "LeanPF.Wu.surface_work_split"
+      ]
+    },
+    {
+      "id": "M14",
+      "source": "W18 2.34; W24 3.7",
+      "kind": "Theorem",
+      "scope": "Fixed material, positive associated family, equality of open graphs",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.strength_iff",
+        "LeanPF.Wu.locus_scale_iff",
+        "LeanPF.Wu.energy_not_peak"
+      ]
+    },
+    {
+      "id": "M15",
+      "source": "W18 2.10,2.14–16; W17 B.1",
+      "kind": "Derived identity",
+      "scope": "Fixed interval, smooth pairs, arbitrary boundary traces when deriving Neumann",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.surfacePath_derivative",
+        "LeanPF.Wu.surface_neumann_iff",
+        "LeanPF.Wu.Band.weak_balance"
+      ]
+    },
+    {
+      "id": "RQ1",
+      "source": "Extension of W24 3.2,4.32",
+      "kind": "Theorem",
+      "scope": "Auxiliary law held fixed, perturbed cracking law, 0≤c<1",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.perturbed_jump",
+        "LeanPF.Wu.perturbed_strict",
+        "LeanPF.Wu.curve_work",
+        "LeanPF.Wu.curve_strict",
+        "LeanPF.Wu.equal_work_different_jump"
+      ]
+    },
+    {
+      "id": "RQ2",
+      "source": "W24 3.4,3.9,4.5; W24R 3.7–10",
+      "kind": "Theorem",
+      "scope": "Fixed inverse kernel, partial peaks, strictly highest center; power threshold p>0",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.ordered_iff_width",
+        "LeanPF.Wu.higher_active_exists",
+        "LeanPF.Wu.width_change_pos",
+        "LeanPF.Wu.width_threshold",
+        "LeanPF.Wu.pointwise_threshold",
+        "LeanPF.Wu.power_inverse_exists"
+      ]
+    },
+    {
+      "id": "RQ2g",
+      "source": "Geometric family only",
+      "kind": "Counterexample",
+      "scope": "Same support without governing law",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.geometric_shape",
+        "LeanPF.Wu.geometric_crossing"
+      ]
+    },
+    {
+      "id": "RQ3",
+      "source": "Associated linear law",
+      "kind": "Endpoint and rate identities",
+      "scope": "Left limits as d tends to one and the peak derivative at a fixed interior position.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.printed_order_fails",
+        "LeanPF.Wu.growth_obstruction",
+        "LeanPF.Wu.corrected_order",
+        "LeanPF.Wu.profile_rate_counterexample"
+      ]
+    },
+    {
+      "id": "RQ3e",
+      "source": "W18 A.1b",
+      "kind": "Lemma",
+      "scope": "Punctured right limit in z",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.jump_limit",
+        "LeanPF.Wu.opening_not_integrable_at_zero",
+        "LeanPF.Wu.opening_improper",
+        "LeanPF.Wu.bandProfile_cusp"
+      ]
+    },
+    {
+      "id": "RQ4",
+      "source": "W18 2.24,3.1",
+      "kind": "Theorem",
+      "scope": "Centered rod, fit πb/2≤L and half length L; restricted stability",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.Band.total",
+        "LeanPF.Wu.displacement_iff",
+        "LeanPF.Wu.displacement_gap",
+        "LeanPF.Wu.displacement_family_min_iff",
+        "LeanPF.Wu.Band.no_dead_load_local_min",
+        "LeanPF.Wu.homogeneous"
+      ]
+    },
+    {
+      "id": "RQ5",
+      "source": "Extension of W18 3.1",
+      "kind": "Approximation",
+      "scope": "Prescribed continuum stress, nodal P1 integrity and exact compliance integration. The joint resolution limit requires N tending to infinity. A fixed half-band mesh is exact throughout only when N=1.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.p1_compliance",
+        "LeanPF.Wu.sampled_error",
+        "LeanPF.Wu.noncommuting",
+        "LeanPF.Wu.resolution_iff"
+      ]
+    },
+    {
+      "id": "RQ5g",
+      "source": "Separate numerical model",
+      "kind": "Numerical observation",
+      "scope": "Fixed tip condensed P1 stationarity; no coupled KKT stability",
+      "status": "NUMERICAL",
+      "theorems": []
+    },
+    {
+      "id": "RQ6",
+      "source": "Numerical sampling on the critical path",
+      "kind": "Numerical observation",
+      "scope": "Finite-grid evaluation at z=H^(2/3). For the limiting theorem see P2.A2.",
+      "status": "NUMERICAL",
+      "theorems": []
+    },
+    {
+      "id": "RQ4s",
+      "source": "Extension of W18 2.24",
+      "kind": "Theorem",
+      "scope": "One-sided minimisation restricted to the ordered family at fixed end displacement",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.rod_compliance",
+        "LeanPF.Wu.displacement_gap",
+        "LeanPF.Wu.displacement_family_min_iff"
+      ]
+    },
+    {
+      "id": "RQ6a",
+      "source": "Sharp resolution and nonuniformity",
+      "kind": "Theorem",
+      "scope": "P1 interpolant, derivative with respect to z at fixed mesh",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.resolution_iff",
+        "LeanPF.Wu.sensitivity_spike"
+      ]
+    },
+    {
+      "id": "RQ2e",
+      "source": "Extension of W24 3.9–10 without monotonicity",
+      "kind": "Counterexample",
+      "scope": "Alternative increasing auxiliary law; equal limiting widths yet shrinkage at intermediate peaks",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.WidthExample.width_change",
+        "LeanPF.Wu.WidthExample.width_endpoints",
+        "LeanPF.Wu.WidthExample.width_continuous",
+        "LeanPF.Wu.WidthExample.width_gt",
+        "LeanPF.Wu.WidthExample.shrinking_pair",
+        "LeanPF.Wu.WidthExample.band_exists",
+        "LeanPF.Wu.WidthExample.healing"
+      ]
+    },
+    {
+      "id": "P2.A1",
+      "source": "W18 (2.25), W24 v1 (4.33)",
+      "kind": "Theorem",
+      "scope": "Level A P1 amplitude at prescribed stress, exact cell integration, positive z; finite bounds with H fixed in every derivative.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.exact_moments",
+        "LeanPF.Wu.mass_gradient",
+        "LeanPF.Wu.sampled_gradient",
+        "LeanPF.Wu.angular_bounds",
+        "LeanPF.Wu.slope_certificate",
+        "LeanPF.Wu.value_certificate"
+      ]
+    },
+    {
+      "id": "P2.A2",
+      "source": "Lean-PF P2.A2",
+      "kind": "Theorem",
+      "scope": "Along N tending to infinity and z tending to zero from above. Fixed-mesh derivative evaluated before taking limits. Asymptotics require Nz tending to infinity. Joint convergence iff H²/z³ tends to zero.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.value_asymptotic",
+        "LeanPF.Wu.slope_asymptotic",
+        "LeanPF.Wu.joint_slope_iff",
+        "LeanPF.Wu.critical_slope",
+        "LeanPF.Wu.critical_path"
+      ]
+    },
+    {
+      "id": "P2.A3",
+      "source": "Lean-PF P2.A3",
+      "kind": "Theorem",
+      "scope": "Fixed l<U<1, 2/pi<U. At least two crossings; all roots in the separated subintervals have the indicated limits.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.two_roots",
+        "LeanPF.Wu.inner_roots_tendsto",
+        "LeanPF.Wu.outer_roots_tendsto"
+      ]
+    },
+    {
+      "id": "P2.A4",
+      "source": "Lean-PF P2.A4",
+      "kind": "Theorem",
+      "scope": "Scalar IFT. For almost every eligible fixed U and l≥0, both signs. Critical path: vary g with U held fixed per mesh.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.material_inverse",
+        "LeanPF.Wu.regular_two_roots",
+        "LeanPF.Wu.opposite_gradients",
+        "LeanPF.Wu.moving_material",
+        "LeanPF.Wu.negative_bias"
+      ]
+    },
+    {
+      "id": "P2.A5",
+      "source": "Lean-PF P2.A5",
+      "kind": "Theorem",
+      "scope": "Angular primitive differences for the analytic family, N>0. Physical interpretation only for positive integrity.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.fitted_exact",
+        "LeanPF.Wu.fitted_slope"
+      ]
+    },
+    {
+      "id": "P2.A6",
+      "source": "Lean-PF P2.A6",
+      "kind": "Theorem",
+      "scope": "All fixed k and power grading. Holomorphic expansion, eventual uniqueness of the fold, inner and outer branch constants. Analytical results outside the formalized subset.",
+      "status": "ANALYTICAL",
+      "theorems": []
+    },
+    {
+      "id": "P2.B",
+      "source": "Lean-PF P2.B",
+      "kind": "Theorem",
+      "scope": "Condensed centre equation; fixed-grid endpoint assumes positive first-neighbour limit and finite remaining cell sum. IFT existence is analytic.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.centre_B",
+        "LeanPF.Wu.endpoint_B",
+        "LeanPF.Wu.refined_endpoint_B"
+      ]
+    },
+    {
+      "id": "P2.C",
+      "source": "Lean-PF P2.C",
+      "kind": "Theorem",
+      "scope": "Exact averaged stiffness with g=1, A=4. z=0 with positive neighbour under centre KKT and first-cell displacement bounds.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.average_bound",
+        "LeanPF.Wu.centre_obstruction"
+      ]
+    },
+    {
+      "id": "P2.Cinner",
+      "source": "Lean-PF P2.Cinner",
+      "kind": "Theorem",
+      "scope": "Local comparison and first-cell bounds in the C inner problem. Limit passage not formalized.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.inner_polynomial",
+        "LeanPF.Wu.inner_tan_cubic",
+        "LeanPF.Wu.inner_angle",
+        "LeanPF.Wu.inner_first_deriv",
+        "LeanPF.Wu.inner_first_cell"
+      ]
+    },
+    {
+      "id": "P2.Climit",
+      "source": "Lean-PF P2.Climit",
+      "kind": "Theorem",
+      "scope": "No endpoint roots below stated bound at g=1; equalities up to first intact node and global central minimum. Analytical result only.",
+      "status": "ANALYTICAL",
+      "theorems": []
+    },
+    {
+      "id": "P2.Energy",
+      "source": "W18 (2.14)-(2.25); ACF II arXiv:2507.12172v1 (2.24), §3.3.2",
+      "kind": "Theorem",
+      "scope": "Intact grips; AC fields with square integrable derivative; zero integrity treated separately.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.calibration_integral",
+        "LeanPF.Wu.calibration_bound_ac",
+        "LeanPF.Wu.intact_rod_bound_ac",
+        "LeanPF.Wu.separated_rod_bound_ac",
+        "LeanPF.Wu.scalar_gap",
+        "LeanPF.Wu.displacement_gap_ac",
+        "LeanPF.Wu.localStiff_continuousOn",
+        "LeanPF.Wu.elasticCost_integrable",
+        "LeanPF.Wu.elastic_lower_bound",
+        "LeanPF.Wu.global_minimum_ac",
+        "LeanPF.Wu.equilibrium_attains"
+      ]
+    },
+    {
+      "id": "P2.Error",
+      "source": "Lean-PF P2.Error",
+      "kind": "Theorem",
+      "scope": "Positive integrity; assume equilibrated compliance in [l,l+gX]. Gradient bounds for two perturbed solves using stress radii.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.gap_identity",
+        "LeanPF.Wu.stress_gap_ac",
+        "LeanPF.Wu.material_truncation",
+        "LeanPF.Wu.gradient_certificate"
+      ]
+    },
+    {
+      "id": "P2.Experiments",
+      "source": "Lean-PF P2.Experiments",
+      "kind": "Numerical observation",
+      "scope": "See experiments/{layer,ad,variants,stationary,coupled}.json for grid, history, root, inverse and tangent data.",
+      "status": "NUMERICAL",
+      "theorems": []
+    },
+    {
+      "id": "P3.M1",
+      "source": "ACF I (1.1)–(1.7), W18, W24R",
+      "kind": "Theorem",
+      "scope": "Rational degradation with explicit intact-end extension. ACF matching, units and parameter conversion.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.ACF.density_eq",
+        "LeanPF.Gamma.ACF.energy_eq",
+        "LeanPF.Gamma.ACF.regular_sq",
+        "LeanPF.Gamma.ACF.endpoints",
+        "LeanPF.Gamma.ACF.shape_hypotheses",
+        "LeanPF.Gamma.ACF.phi_domain",
+        "LeanPF.Gamma.ACF.gamma_ratio",
+        "LeanPF.Gamma.ACF.physical_strength",
+        "LeanPF.Gamma.rep_unique",
+        "LeanPF.Gamma.phase_eval"
+      ]
+    },
+    {
+      "id": "P3.M2",
+      "source": "One-dimensional scalar interval",
+      "kind": "Theorem",
+      "scope": "Monotonicity and multiplicative stability, including infinite costs; exact identification at one jump.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.phase_antitone",
+        "LeanPF.Gamma.phase_factor",
+        "LeanPF.Gamma.target_jump",
+        "LeanPF.Gamma.family_separate",
+        "LeanPF.Gamma.family_injective",
+        "LeanPF.Gamma.target_distortion",
+        "LeanPF.Gamma.distortion_isLeast",
+        "LeanPF.Gamma.family_antitone"
+      ]
+    },
+    {
+      "id": "P3.M3",
+      "source": "Lean-PF P3.M3",
+      "kind": "Theorem",
+      "scope": "All positive lengths, unsigned separation. Cell formulas, lower bound with end correction and physical sensitivities to cell size.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.cost_compliance_isGLB",
+        "LeanPF.Gamma.cost_opening_isLeast",
+        "LeanPF.Gamma.cost_lipschitz",
+        "LeanPF.Gamma.cost_refine",
+        "LeanPF.Gamma.physical_bulk_limit",
+        "LeanPF.Gamma.physical_surface_limit",
+        "LeanPF.Gamma.cell_lower_bound"
+      ]
+    },
+    {
+      "id": "P3.M4",
+      "source": "Engineering energy and W24R (2.1) under explicit 1D assumptions",
+      "kind": "Theorem",
+      "scope": "Actual n jumps on the open unit interval, L1 convergence, affine diffuse recovery and strict loss.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.bulk_isLeast",
+        "LeanPF.Gamma.bulk_gap",
+        "LeanPF.Gamma.bulk_isGreatest",
+        "LeanPF.Gamma.bulk_recession",
+        "LeanPF.Gamma.micro_jump_set",
+        "LeanPF.Gamma.micro_L1",
+        "LeanPF.Gamma.micro_sharp_limit",
+        "LeanPF.Gamma.sharp_lsc_upper_affine",
+        "LeanPF.Gamma.sharp_not_lsc",
+        "LeanPF.Gamma.affine_recovery"
+      ]
+    },
+    {
+      "id": "P3.M5",
+      "source": "Unconditional partition lower bound",
+      "kind": "Theorem",
+      "scope": "All sequences of L1 pairs, cofinal extraction, not a compactness claim about unconstrained displacements.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.damage_control",
+        "LeanPF.Gamma.liminf_fields",
+        "LeanPF.Gamma.Grid.sum_le",
+        "LeanPF.Gamma.gamma_liminf"
+      ]
+    },
+    {
+      "id": "P3.M6",
+      "source": "Arbitrary L1 targets",
+      "kind": "Theorem",
+      "scope": "Conull grid interpolation and recovery using physical cell constructions.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.regular_points",
+        "LeanPF.Gamma.bounded_samples",
+        "LeanPF.Gamma.sample_close",
+        "LeanPF.Gamma.fine_grid",
+        "LeanPF.Gamma.cell_elastic",
+        "LeanPF.Gamma.cell_band",
+        "LeanPF.Gamma.cell_saturated",
+        "LeanPF.Gamma.glue_finite",
+        "LeanPF.Gamma.Grid.recover",
+        "LeanPF.Gamma.local_upper",
+        "LeanPF.Gamma.recovery_of_local"
+      ]
+    },
+    {
+      "id": "P3.M7",
+      "source": "Partition Gamma theorem",
+      "kind": "Theorem",
+      "scope": "Every sequence b>0 tending to zero. Limits include zero and infinity. No ACF premise.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.positive_convergence",
+        "LeanPF.Gamma.brittle_recovery",
+        "LeanPF.Gamma.brittle_convergence",
+        "LeanPF.Gamma.family_zero_eq_griffith",
+        "LeanPF.Gamma.griffith_single_jump",
+        "LeanPF.Gamma.degenerate_recovery",
+        "LeanPF.Gamma.vanishing_convergence",
+        "LeanPF.Gamma.scaled_convergence"
+      ]
+    },
+    {
+      "id": "P3.M8",
+      "source": "Unconstrained L1 relaxation",
+      "kind": "Theorem",
+      "scope": "Sharp comparator is finite H1 pieces plus paid right-trace jumps. L1 norm topology, free ends.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.partition_le_sharp",
+        "LeanPF.Gamma.sharp_recover",
+        "LeanPF.Gamma.partition_lsc",
+        "LeanPF.Gamma.relaxation",
+        "LeanPF.Gamma.sharp_convergence",
+        "LeanPF.Gamma.partition_finite_iff",
+        "LeanPF.Gamma.target_finite_iff"
+      ]
+    },
+    {
+      "id": "P3.M8.C",
+      "source": "Pure components",
+      "kind": "Theorem",
+      "scope": "Affine, single jump, arbitrary continuous nondecreasing singular profiles and explicit middle-third staircase.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.target_affine",
+        "LeanPF.Gamma.target_jump",
+        "LeanPF.Gamma.target_staircase",
+        "LeanPF.Gamma.cantor_continuous",
+        "LeanPF.Gamma.cantor_deriv_ae",
+        "LeanPF.Gamma.cantor_not_ac",
+        "LeanPF.Gamma.target_cantor",
+        "LeanPF.Gamma.cantor_charge_gap"
+      ]
+    },
+    {
+      "id": "P3.M8.BV",
+      "source": "Lean-PF P3.M8.BV",
+      "kind": "Theorem",
+      "scope": "General three-component formula on arbitrary BV and equivalence with the larger sharp class. Not a theorem in this Lean library.",
+      "status": "ANALYTICAL",
+      "theorems": []
+    },
+    {
+      "id": "P3.M9",
+      "source": "Scaling regimes and oscillations",
+      "kind": "Theorem",
+      "scope": "Injectivity, arbitrary positive scaling sequences, cluster sets, both sequential Gamma envelopes.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.classification",
+        "LeanPF.Gamma.prescribed_iff",
+        "LeanPF.Gamma.cluster_classification",
+        "LeanPF.Gamma.oscillation",
+        "LeanPF.Gamma.corrected_scale_strictMono",
+        "LeanPF.Gamma.corrected_convergence"
+      ]
+    },
+    {
+      "id": "P3.M10",
+      "source": "Fixed confinement, T=2R<pi",
+      "kind": "Theorem",
+      "scope": "AC fields in the scaled window; k=1-b/A in (0,1); sharp lower estimates, attainments, saturation, fixed-opening limit and threshold.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Gamma.short_separation",
+        "LeanPF.Gamma.jacobi",
+        "LeanPF.Gamma.rotation_square",
+        "LeanPF.Gamma.rotation",
+        "LeanPF.Gamma.window_bound",
+        "LeanPF.Gamma.window_saturated",
+        "LeanPF.Gamma.Window.attains",
+        "LeanPF.Gamma.confined_minimum",
+        "LeanPF.Gamma.confined_recovery",
+        "LeanPF.Gamma.confined_saturated",
+        "LeanPF.Gamma.window_full_isGLB",
+        "LeanPF.Gamma.window_full_isLeast",
+        "LeanPF.Gamma.window_limit",
+        "LeanPF.Gamma.confined_gt_surface",
+        "LeanPF.Gamma.hardening_iff",
+        "LeanPF.Gamma.turn_peak"
+      ]
+    },
+    {
+      "id": "P3.M10.K",
+      "source": "Lean-PF P3.M10.K",
+      "kind": "Theorem",
+      "scope": "Prescribed crack support and finite sets of narrowing windows. Physical full-rod assembly and BV identification are analytic.",
+      "status": "ANALYTICAL",
+      "theorems": []
+    },
+    {
+      "id": "P3.5.H",
+      "source": "W18 (2.17)-(2.22)",
+      "kind": "Theorem",
+      "scope": "Plane stress, tensor shear, effective Rankine force and true mechanical drive for admissible Poisson ratio and positive stiffness.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.principal_max",
+        "LeanPF.PlaneStress.constraint_stress",
+        "LeanPF.PlaneStress.principal_order",
+        "LeanPF.PlaneStress.constrained_rankine_reduction",
+        "LeanPF.PlaneStress.variational_rankine_comparison",
+        "LeanPF.PlaneStress.strip_strain",
+        "LeanPF.PlaneStress.strip_stress",
+        "LeanPF.PlaneStress.strip_drive"
+      ]
+    },
+    {
+      "id": "P3.5.AB",
+      "source": "W18 (2.14)-(2.16), (2.20), (2.38)",
+      "kind": "Theorem",
+      "scope": "Centred complete partial band. Mechanical balance and damage inequality for 2D C1 tests. Displacement controlled branch, not stability or selection.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.D_first_integral",
+        "LeanPF.PlaneStress.D_support",
+        "LeanPF.PlaneStress.D_intact",
+        "LeanPF.PlaneStress.DamageTest.of_contDiff",
+        "LeanPF.PlaneStress.D_weak_slice",
+        "LeanPF.PlaneStress.damage_balance",
+        "LeanPF.PlaneStress.equilibrium_2D",
+        "LeanPF.PlaneStress.constrained_profile",
+        "LeanPF.PlaneStress.constrained_embedding",
+        "LeanPF.PlaneStress.zero_poisson_embedding"
+      ]
+    },
+    {
+      "id": "P3.5.B3",
+      "source": "W18 (2.24)-(2.26), (2.40) extended to transverse restraint",
+      "kind": "Theorem",
+      "scope": "Actual differential extension relative to an intact restrained strip. Strip PDE fixes the traction; saturation uses a limit.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.axial_derivative",
+        "LeanPF.PlaneStress.opening_transfer",
+        "LeanPF.PlaneStress.constrained_opening",
+        "LeanPF.PlaneStress.traction_from_balance",
+        "LeanPF.PlaneStress.constrained_graph",
+        "LeanPF.PlaneStress.constrained_traction_law",
+        "LeanPF.PlaneStress.constrained_separation_limit"
+      ]
+    },
+    {
+      "id": "P3.5.B4",
+      "source": "W18 Remark 2.4 and (2.21)",
+      "kind": "Theorem",
+      "scope": "Oriented work along the constrained Rankine path with an intact elastic leg. Mechanical dissipation and regularized surface contribution differ.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.end_displacement",
+        "LeanPF.PlaneStress.stored_eq",
+        "LeanPF.PlaneStress.path_rate",
+        "LeanPF.PlaneStress.work_minus_storage",
+        "LeanPF.PlaneStress.partial_work",
+        "LeanPF.PlaneStress.constrained_traction_work"
+      ]
+    },
+    {
+      "id": "P3.5.B56",
+      "source": "W18 (2.34)-(2.40) and strip response",
+      "kind": "Theorem",
+      "scope": "Open graphs for all positive coefficients on fitting strips. Identifiability, impossibility of fitting both target intercepts, relative loss and order.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.line_identification",
+        "LeanPF.PlaneStress.constrained_scale_iff",
+        "LeanPF.PlaneStress.barenblatt_equivalence_iff",
+        "LeanPF.PlaneStress.simultaneous_matching_impossible",
+        "LeanPF.PlaneStress.poisson_loss",
+        "LeanPF.PlaneStress.poisson_decrease"
+      ]
+    },
+    {
+      "id": "P3.5.C",
+      "source": "Plane-stress compatibility on rectangles",
+      "kind": "Theorem",
+      "scope": "Pointwise derivative assumptions on open slices. Uniform uniaxial stress is a separate hypothesis. Equilibrium with traction-free sides also rules out height-independent axial stress for a loaded centred band.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.uniaxial_strain",
+        "LeanPF.PlaneStress.uniaxial_compatibility",
+        "LeanPF.PlaneStress.uniaxial_compatibility_second",
+        "LeanPF.PlaneStress.uniaxial_compatibility_iff",
+        "LeanPF.PlaneStress.uniaxial_stress_iff",
+        "LeanPF.PlaneStress.free_side_embedding_obstruction",
+        "LeanPF.PlaneStress.free_side_embedding_iff",
+        "LeanPF.PlaneStress.FreeSideEquilibrium.uniaxial",
+        "LeanPF.PlaneStress.free_side_uniform_axial_obstruction"
+      ]
+    },
+    {
+      "id": "P3.5.C.H",
+      "source": "Active Rankine equation in the central subrectangle of the exact band",
+      "kind": "Theorem",
+      "scope": "Nonvacuous pointwise bound in the active band. Resultant conservation uses equilibrium and regularity. The strict inequalities are logical corollaries only. The all-sections hypotheses are inconsistent (PS-02). For the single-section hypothesis set, feasibility is OPEN.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.rankine_stress_level",
+        "LeanPF.PlaneStress.active_axial_bound",
+        "LeanPF.PlaneStress.FreeSideEquilibrium.resultant_eq"
+      ]
+    },
+    {
+      "id": "P3.5.C.rigidity",
+      "source": "Active W18 Rankine equation and lateral trace",
+      "kind": "Theorem",
+      "scope": "For nonzero Poisson ratio no exact centred, active, y-independent Wu damage profile can persist through the free face with the stated stress regularity. No assumption of uniform stress or prescribed resultant.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.free_boundary_propagation",
+        "LeanPF.PlaneStress.active_determinant",
+        "LeanPF.PlaneStress.free_profile_impossible"
+      ]
+    },
+    {
+      "id": "P3.5.D",
+      "source": "W18 (2.18) compared with (2.20)",
+      "kind": "Theorem",
+      "scope": "Associated comparator. Same physical tensor and boundary restraint. Original and effective-modulus calibrations distinguished.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.variational_drive",
+        "LeanPF.PlaneStress.variational_embedding",
+        "LeanPF.PlaneStress.variational_opening",
+        "LeanPF.PlaneStress.variational_response",
+        "LeanPF.PlaneStress.variational_original_scale",
+        "LeanPF.PlaneStress.variational_recalibration"
+      ]
+    },
+    {
+      "id": "P3.5.FE",
+      "source": "experiments/plane_stress.json",
+      "kind": "Experiment",
+      "scope": "Independent plane stress FE continuation and residual checks with pinned isolated dependencies. No proof of uniqueness or selection.",
+      "status": "NUMERICAL",
+      "theorems": []
+    },
+    {
+      "id": "GRID-01",
+      "source": "Lean-PF GRID-01",
+      "kind": "Theorem",
+      "scope": "Positive fixed N cells per half-band. The endpoint and full-graph criteria concern only the sampled normalized opening. At N=1 the derivative is −1 and all higher derivatives vanish for z>0.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.Wu.sampled_endpoint",
+        "LeanPF.Wu.one_cell_opening_exact",
+        "LeanPF.Wu.one_cell_derivative_exact",
+        "LeanPF.Wu.one_cell_higher_derivatives",
+        "LeanPF.Wu.fixed_grid_endpoint_lt",
+        "LeanPF.Wu.fixed_grid_endpoint_iff",
+        "LeanPF.Wu.fixed_grid_graph_exact_iff"
+      ]
+    },
+    {
+      "id": "PS-01",
+      "source": "Lean-PF PS-01",
+      "kind": "Theorem",
+      "scope": "Centre curvature for open-band uniaxial nominal strain. Fixed T gives T/z^4. Substituting T=Fz gives F/z^3. Positivity iff νT>0. Analytic continuation only for the interior expression.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.band_strain_formula",
+        "LeanPF.PlaneStress.band_strain_curvature_fixed_stress",
+        "LeanPF.PlaneStress.band_strain_curvature_active_branch",
+        "LeanPF.PlaneStress.band_strain_curvature_positive",
+        "LeanPF.PlaneStress.band_strain_nonaffine"
+      ]
+    },
+    {
+      "id": "PS-02.weak",
+      "source": "Lean-PF PS-02.weak",
+      "kind": "Conditional implication",
+      "scope": "Conditional existential strict section inequality. Existence of any field satisfying all antecedents is OPEN. No load prediction.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.free_rankine_resultant"
+      ]
+    },
+    {
+      "id": "PS-02.strong",
+      "source": "Lean-PF PS-02.strong",
+      "kind": "Theorem",
+      "scope": "The original all-sections conditional inequality is vacuous. Identical hypotheses imply False. This is an obstruction to an exact active damage profile with the stated regularity, not a capacity bound.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.free_rankine_all_sections",
+        "LeanPF.PlaneStress.free_rankine_all_sections_impossible"
+      ]
+    },
+    {
+      "id": "PS-02.patch",
+      "source": "Lean-PF PS-02.patch",
+      "kind": "Theorem",
+      "scope": "Baire uniform strip, vertical integral potential, moving maximum principle, local stress rigidity and affine incompatibility on an off-centre rectangle.",
+      "status": "VERIFIED",
+      "theorems": [
+        "LeanPF.PlaneStress.uniform_boundary_strip",
+        "LeanPF.PlaneStress.boundaryPotential_dx",
+        "LeanPF.PlaneStress.boundary_potential_strip",
+        "LeanPF.PlaneStress.shrinking_maximum",
+        "LeanPF.PlaneStress.PotentialStrip.axial_patch",
+        "LeanPF.PlaneStress.free_uniaxial_patch",
+        "LeanPF.PlaneStress.local_uniaxial_obstruction"
+      ]
+    }
+  ]
+}

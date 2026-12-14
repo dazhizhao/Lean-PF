@@ -1,0 +1,15 @@
+/.lake/
+/.venv/
+/output/
+/.codex/
+/.vscode/
+/references/
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.zip
+node_modules/

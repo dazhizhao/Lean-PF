@@ -1,0 +1,249 @@
+{
+  "sources": [
+    {
+      "id": "W17",
+      "title": "A unified phase-field theory for the mechanics of damage and quasi-brittle failure",
+      "doi": "10.1016/j.jmps.2017.03.015",
+      "version": "Published article",
+      "doi_url": "https://doi.org/10.1016/j.jmps.2017.03.015",
+      "pdf_sha256": "1ad4b50d434705c33786559bde11c76339f6d86ef65e1bd6a533fdf9b8e63d37",
+      "locations": "§2, §3, §5.2"
+    },
+    {
+      "id": "W18",
+      "title": "A length scale insensitive phase-field damage model for brittle fracture",
+      "doi": "10.1016/j.jmps.2018.06.006",
+      "version": "Published article",
+      "doi_url": "https://doi.org/10.1016/j.jmps.2018.06.006",
+      "pdf_sha256": "a78aebf0b5895389db6d1a4e49c8d974ebbb6d24904526431ee0418393f2c36b",
+      "locations": "§2, §3.1"
+    },
+    {
+      "id": "W24",
+      "title": "A generalized phase-field cohesive zone model (μPF-CZM) for fracture",
+      "doi": "10.1016/j.jmps.2024.105841",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1016/j.jmps.2024.105841",
+      "arxiv_id": "2408.00015v1",
+      "source_url": "https://arxiv.org/src/2408.00015v1",
+      "arxiv_url": "https://arxiv.org/abs/2408.00015v1",
+      "source_sha256": "3beacb66de16af44e3194c9adc15befb3584f2990e180c63e0dc01e0f6249677",
+      "url": "https://arxiv.org/pdf/2408.00015v1",
+      "pdf_sha256": "c5889a32c9320c77ea6f25f032b9cd3211373aca8927ed43e242364f96572551",
+      "locations": "§2–§4"
+    },
+    {
+      "id": "W24R",
+      "title": "Unified analysis of phase-field models for cohesive fracture",
+      "doi": "10.1177/10567895261429154",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1177/10567895261429154",
+      "arxiv_id": "2412.03836v1",
+      "source_url": "https://arxiv.org/src/2412.03836v1",
+      "arxiv_url": "https://arxiv.org/abs/2412.03836v1",
+      "source_sha256": "832a73ed2808341bc2c7e32f2f932f25a4e74897eed2c546778f223d5312607e",
+      "url": "https://arxiv.org/pdf/2412.03836v1",
+      "pdf_sha256": "b1b3050ba4fb5e81955292cd1e359c2081e09e7c04fe9d91638b89473738f7a8",
+      "locations": "(2.1)–(2.12), §§4–5"
+    },
+    {
+      "id": "ACF1",
+      "title": "Phase-field modelling of cohesive fracture. Part I: Γ-convergence results",
+      "doi": "10.1137/25M1759781",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1137/25M1759781",
+      "arxiv_id": "2507.12169v2",
+      "source_url": "https://arxiv.org/src/2507.12169v2",
+      "arxiv_url": "https://arxiv.org/abs/2507.12169v2",
+      "source_sha256": "cb72c841693712877cad4d304a8dcf0450a35681b29040125f556ddfa22d6a93",
+      "url": "https://arxiv.org/pdf/2507.12169v2",
+      "pdf_sha256": "ff3628661ad7e203605b90a3e7a83029296061fa37c918386bf6b1ff1d4515ae",
+      "locations": "Hp 1–4, Thms 1.1–1.2, Prop. 2.5, §§3.1–3.4, Thm 3.11, Prop. 3.12"
+    },
+    {
+      "id": "ACF2",
+      "title": "Phase-field modelling of cohesive fracture. Part II: Reconstruction of the cohesive law",
+      "doi": null,
+      "version": "arXiv",
+      "arxiv_id": "2507.12172v1",
+      "source_url": "https://arxiv.org/src/2507.12172v1",
+      "arxiv_url": "https://arxiv.org/abs/2507.12172v1",
+      "source_sha256": "db6dd1ea8792bcf2959d833df9cd9a0a87af7036d1855cfc3f62cac9600e0800",
+      "url": "https://arxiv.org/pdf/2507.12172v1",
+      "pdf_sha256": "4dc00f7cc88a147946eefd34bd096bec81935675b1f9f3a39eb109a275dd6372",
+      "locations": "(1.6)–(1.7), (2.24), Cor. 2.8, Thm 2.15, §3.3.2"
+    },
+    {
+      "id": "ACF3",
+      "title": "Phase-field modelling of cohesive fracture. Part III: From mathematical results to engineering applications",
+      "doi": "10.1016/j.ijsolstr.2026.114206",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1016/j.ijsolstr.2026.114206",
+      "arxiv_id": "2507.22072v1",
+      "source_url": "https://arxiv.org/src/2507.22072v1",
+      "arxiv_url": "https://arxiv.org/abs/2507.22072v1",
+      "source_sha256": "7e2e2de9b9bd21698c02e68765579763758194a61fce0218146b67f8f7d51b31",
+      "url": "https://arxiv.org/pdf/2507.22072v1",
+      "pdf_sha256": "f0a24ebd50d20c50fee485ea8722a649f7962a495f3a873574bd2074e32eb805",
+      "locations": "§§2.1–2.2, §3.1 (L12)"
+    },
+    {
+      "id": "Col",
+      "title": "Phase-Field Approximation of Vectorial Cohesive Models",
+      "doi": null,
+      "version": "arXiv",
+      "arxiv_id": "2610.06206v1",
+      "source_url": "https://arxiv.org/src/2610.06206v1",
+      "arxiv_url": "https://arxiv.org/abs/2610.06206v1",
+      "source_sha256": "55a9072fc4a28b75933274f6f92784831f366d600028329060daa9ba695014cf",
+      "url": "https://arxiv.org/pdf/2610.06206v1",
+      "pdf_sha256": "65de0d3bddf433b93e4b73fc471b637d8dfe482686b3e252d5597611ea70083d",
+      "locations": "H1–H6, Thms 2.1–2.2, Prop. 2.5, Remark 2.6, Prop. 3.7, Thms 3.8–3.9"
+    },
+    {
+      "id": "CFI",
+      "title": "Phase field approximation of cohesive fracture models",
+      "doi": "10.1016/j.anihpc.2015.02.001",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1016/j.anihpc.2015.02.001",
+      "arxiv_id": "1405.6883v1",
+      "source_url": "https://arxiv.org/src/1405.6883v1",
+      "arxiv_url": "https://arxiv.org/abs/1405.6883v1",
+      "source_sha256": "ea857306aae70d91f6bd99bc06253aa3def7c94456224c6b8854657f08f09f7f",
+      "url": "https://arxiv.org/pdf/1405.6883v1",
+      "pdf_sha256": "fb0b25e7a29ad451ea7370b311bdcd4481c4697b23514180d482c3dc566efc19",
+      "locations": "Thm 3.1, Remark 3.2, §6 after (6.20), Thms 7.1, 7.4–7.5"
+    },
+    {
+      "id": "CFIv",
+      "title": "Phase-field approximation of a vectorial, geometrically nonlinear cohesive fracture energy",
+      "doi": "10.1007/s00205-024-01962-4",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1007/s00205-024-01962-4",
+      "arxiv_id": "2205.06541v1",
+      "source_url": "https://arxiv.org/src/2205.06541v1",
+      "arxiv_url": "https://arxiv.org/abs/2205.06541v1",
+      "source_sha256": "02d4f0ba9e2aff65ac666a77387402fdf2ed6a962a05f9cf406ec3823f3f9eaa",
+      "url": "https://arxiv.org/pdf/2205.06541v1",
+      "pdf_sha256": "73b1b3e28c8871f3c12b8583889f5330227a8ff81e7a48aa3737447917f20473",
+      "locations": "Thm 2.1, §3, §4"
+    },
+    {
+      "id": "CFIs",
+      "title": "Superlinear free-discontinuity models: relaxation and phase-field approximation",
+      "doi": "10.1007/s00526-026-03394-2",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1007/s00526-026-03394-2",
+      "arxiv_id": "2505.00852v3",
+      "source_url": "https://arxiv.org/src/2505.00852v3",
+      "arxiv_url": "https://arxiv.org/abs/2505.00852v3",
+      "source_sha256": "68c60b2e37235651a1e2202839fcc3d81b4e83b8b6e8246e61a76c36583a6585",
+      "url": "https://arxiv.org/pdf/2505.00852v3",
+      "pdf_sha256": "2606ed2da31fd70a2c4e746718e45b12a792effd09d838efaa9075aa391b2f1b",
+      "locations": "(1.6)–(1.9), Thms 1.3–1.4"
+    },
+    {
+      "id": "BCI",
+      "title": "Cohesive fracture in 1D: quasi-static evolution and derivation from static phase-field models",
+      "doi": "10.1007/s00205-020-01597-1",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1007/s00205-020-01597-1",
+      "arxiv_id": "2004.11290v2",
+      "source_url": "https://arxiv.org/src/2004.11290v2",
+      "arxiv_url": "https://arxiv.org/abs/2004.11290v2",
+      "source_sha256": "a619b7ebbdb63669c21f9504086419c8cd1ab7ff01ea519e6f77d90d31b4a666",
+      "url": "https://arxiv.org/pdf/2004.11290v2",
+      "pdf_sha256": "0da261bbc84793d4331109a25c3fa5ce59e913c733c98254bfd799db002d770b",
+      "locations": "§2 (i)–(iv), Thm 5.1, Remarks 5.2–5.3"
+    },
+    {
+      "id": "BI",
+      "title": "Convergence of critical points for a phase-field approximation of 1D cohesive fracture energies",
+      "doi": "10.1007/s00526-024-02786-6",
+      "version": "arXiv",
+      "doi_url": "https://doi.org/10.1007/s00526-024-02786-6",
+      "arxiv_id": "2309.17064v2",
+      "source_url": "https://arxiv.org/src/2309.17064v2",
+      "arxiv_url": "https://arxiv.org/abs/2309.17064v2",
+      "source_sha256": "38ab0120860144e87739323cfc114994ccedba14b4348c8f3419b950bb68611d",
+      "url": "https://arxiv.org/pdf/2309.17064v2",
+      "pdf_sha256": "0348bd1ccce13a52dd413d4983c1e875525030c91b4cd6e27386c44fae70e756",
+      "locations": "(1.1)–(1.2), Thms 1.7–1.8"
+    },
+    {
+      "id": "BDG",
+      "title": "Variational formulation of softening phenomena in fracture mechanics: the one-dimensional case",
+      "doi": "10.1007/s002050050135",
+      "version": "CVGMT manuscript",
+      "doi_url": "https://doi.org/10.1007/s002050050135",
+      "url": "https://cvgmt.sns.it/media/doc/paper/3755/Bra-DM-Gar-97.pdf",
+      "pdf_sha256": "6ccaebb62145e50f83973dd41de21cbc71fac026e234c69218382b992fcb8899",
+      "locations": "Thm 3.1, Remark 3.2, (3.13)–(3.14), Thm 3.3"
+    },
+    {
+      "id": "BB93",
+      "title": "Relaxation for a class of nonconvex functionals defined on measures",
+      "doi": "10.1016/S0294-1449(16)30216-5",
+      "version": "Numdam digitized journal article",
+      "doi_url": "https://doi.org/10.1016/S0294-1449(16)30216-5",
+      "url": "https://www.numdam.org/item/AIHPC_1993__10_3_345_0.pdf",
+      "pdf_sha256": "156999ce0cee96ff6d0135aca42d26b2f2166e44130c36cd12141e9f4922d7f1",
+      "locations": "§§2–3"
+    },
+    {
+      "id": "ABS",
+      "title": "Eigendamage: an eigendeformation model for the variational approximation of cohesive fracture—a one-dimensional case study",
+      "doi": "10.1007/s10231-022-01196-9",
+      "version": "publisher PDF",
+      "doi_url": "https://doi.org/10.1007/s10231-022-01196-9",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10231-022-01196-9.pdf",
+      "pdf_sha256": "a3c8c078ebae038b6367e4a3694c33ab0980c7a7690cf3e22516dbe5980db614",
+      "locations": "Thms 2.1, 2.3 and Cor. 2.8"
+    },
+    {
+      "id": "BDV",
+      "title": "Relaxation of elastic energies with free discontinuities and constraint on the strain",
+      "doi": null,
+      "version": "Numdam digitized journal article",
+      "url": "https://www.numdam.org/article/ASNSP_2002_5_1_2_275_0.pdf",
+      "pdf_sha256": "38d709e869062da54d6849f75bec0b8f469927a63bfd80ad37a4d4a6473ba48e"
+    },
+    {
+      "id": "BBB95",
+      "title": "Relaxation results for some free discontinuity problems",
+      "doi": "10.1515/crll.1995.458.1",
+      "version": "journal metadata; theorem citations checked indirectly via CFI §6, BCI §5 and ACF1 (3.34)",
+      "doi_url": "https://doi.org/10.1515/crll.1995.458.1",
+      "url": "https://geodesic.mathdoc.fr/item/JRAM_1995__458_153676/"
+    },
+    {
+      "id": "AT90",
+      "title": "Approximation of functionals depending on jumps by elliptic functionals via Γ-convergence",
+      "doi": "10.1002/cpa.3160430805",
+      "version": "journal",
+      "doi_url": "https://doi.org/10.1002/cpa.3160430805",
+      "url": "https://arpi.unipi.it/handle/11568/14155"
+    },
+    {
+      "id": "AT92",
+      "title": "On the approximation of free discontinuity problems",
+      "doi": null,
+      "version": "journal",
+      "url": "https://arpi.unipi.it/handle/11568/19194"
+    },
+    {
+      "id": "DM93",
+      "title": "An Introduction to Γ-Convergence",
+      "doi": "10.1007/978-1-4612-0327-8",
+      "version": "book",
+      "doi_url": "https://doi.org/10.1007/978-1-4612-0327-8"
+    },
+    {
+      "id": "Bra02",
+      "title": "Gamma-Convergence for Beginners",
+      "doi": "10.1093/acprof:oso/9780198507840.001.0001",
+      "version": "book",
+      "doi_url": "https://doi.org/10.1093/acprof:oso/9780198507840.001.0001"
+    }
+  ]
+}

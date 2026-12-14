@@ -1,0 +1,52 @@
+{
+  "version": "v1.0.0",
+  "data_manifest_sha256": "117239a8849727a37eb2ed3abe97272738fb0cfa20167171a09dd735fcf59d35",
+  "atlas_input_sha256": {
+    "verification/proof_graph.json": "e9e179dcae32d18395d12bd4f5bcc6adb128fb5072e4b8927f30f7aca54c5c4b",
+    "verification/lean.json": "d36fabf2c33dcfda9a67231772860f9bb928f34b15affc6df32131f3798e579f",
+    "verification/formalization.json": "ce246027172a2b55e7ff7909238e7228f0216caa855093dd4874702a59c64cf5",
+    "verification/freeze.json": "5b0d16ad3afa61f038f684bddf3af74e1f2519ac1c13a34ba7c87dca9ce86be4",
+    "visualization/config/labels.json": "1ca57eeba875ae04c84fd8099bbc32a58bb14ee75572b93d522d2471d06bc2c8",
+    "visualization/config/typography.json": "a9a03a3cb08cc33dbb0e05a9cf1cedb1dd98d3c80d2859003e3b3101512a8ccd"
+  },
+  "atlases": {
+    "dendrite": {
+      "assets/dendrite.png": "65ce45d31f1326416687b60f3a922af0d88001d9582e1fe52e7a8ad277ce9fe6",
+      "assets/dendrite.svg": "6144c9fc9a5ceda07d1221dec84c96ac11d7a8f8eacec78216e21f0373442017"
+    },
+    "protein-fibers": {
+      "assets/protein-fibers.png": "4e69df798dda1781c96ba63155a465bd602a55c6f48ad250c704f650d02623c2",
+      "assets/protein-fibers.svg": "5bc65fe965a5f625d0891f4060cd6acd75ebe23786318c5c42c3130f64dbd771"
+    }
+  },
+  "scientific_figures": {
+    "E01_calibration": {
+      "caption": "Four calibrated responses coincide. Holding a0 at its value for b/l_ch=0.2 changes strength while preserving fracture work. The plots use ft=Gf=1 and wc=2Gf/ft=2.",
+      "sha256": {
+        "assets/figures/scaling.png": "1e49988457b158c5768f8358f083e5c3e0e8e35a29fc711ac08326c1270a0ffa",
+        "assets/figures/scaling.svg": "f164bdcf658901a44e1f8f54a5a57706debd8e8d134ac850644bc4212b27aad8"
+      }
+    },
+    "E03_paths": {
+      "caption": "The opening converges on all three paths. The derivative is evaluated at fixed N. Its error tends to zero, 1/8, or infinity in legend order.",
+      "sha256": {
+        "assets/figures/gradients.png": "0858faef1044efe87f8ee135ab13aacf1df50fa14ed831227dca2b8c9c4052f7",
+        "assets/figures/gradients.svg": "242ec15e5d2534e188c2c29df4276570fa69d1cf01eee6ded1f5ddb9edc8639b"
+      }
+    },
+    "E04_response": {
+      "caption": "D is the total window width. The limit opening w/wc equals s with wc=2Gf/fA. Circles identify the exact interior peaks. The black dashed line is unconstrained linear softening. Work increases below D=pi b and initial hardening requires D<pi b/2.",
+      "sha256": {
+        "assets/figures/confinement.png": "92f680fae1a73c56f18e168275563758a7c9ebfb01954929620c733835dfeeb0",
+        "assets/figures/confinement.svg": "b5e55e4b5423b62b3154b65f6423f86e4de2f50ef059b5410476bfacdc77af73"
+      }
+    },
+    "E05_combined": {
+      "caption": "(a) Lateral constraints, schematic. (b) Nominal shear stress, nine-point quadrature weighted cell means. (c) Nodal damage relative to the matched one-dimensional band. B64 and C64 at central damage 0.8, Poisson ratio 0.2, b=5 mm, height 10 mm. (d) Restrained analytical laws and N=64 equilibria to central damage 0.8. The zero-Poisson free control appears in both columns.",
+      "sha256": {
+        "assets/figures/plane-stress.png": "195ad7ea2e4da051ee3d612e5fdb6e13c5484ca9181c907a8f75d2f33647a830",
+        "assets/figures/plane-stress.svg": "b8f50ce8cdcd72397531abc8d93a383088fbc868e96abd5706291cdd2de9ba0b"
+      }
+    }
+  }
+}

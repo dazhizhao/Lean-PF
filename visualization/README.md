@@ -1,0 +1,7 @@
+# Proof atlas
+
+Run `bash visualization/build.sh` from the project root. The default build renders both static layouts into `output/atlas/` using the current Lean files, the verified declaration inventory and the concept labels. It requires uv, Liberation Sans Regular and Bold, and the Chromium headless shell installed by Playwright. Set `FONTS` to the directory containing the two TTFs if automatic discovery fails. The first build may download packages and the browser.
+
+Branches follow actual module imports from prerequisite to importer. Each terminal belongs to a Lean declaration. The layout emphasizes mapped results and public theorems. Depth and curvature serve visual separation. The separate [declaration graph](../verification/proof_graph.json) records typed direct references from a declaration to the constants it uses.
+
+The [LAMM MIT visualization](https://github.com/lamm-mit/multiscale-fracture-lean/tree/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz) supplies the layout and rendering framework. See [NOTICE](NOTICE) and [LICENSE](LICENSE) for attribution, modifications and license terms. Third-party rights remain with their respective owners. Liberation Sans is used under the SIL Open Font License. PyMuPDF is a separately installed build tool for rasterizing the vector PDF. Its AGPL or commercial terms apply to that tool. No third-party binaries or fonts are distributed here.

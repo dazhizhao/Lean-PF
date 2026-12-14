@@ -1,0 +1,18 @@
+{
+  "LeanPF.Examples.PhaseField": "Phase-Field Geometry",
+  "LeanPF.Wu2018.Model": "Degradation Functions",
+  "LeanPF.Wu2018.Profile": "Analytical Crack Profile",
+  "LeanPF.Wu2018.Response": "Cohesive Traction",
+  "LeanPF.Wu2018.Scale": "Length-Scale Insensitivity",
+  "LeanPF.Wu2018.Global": "Global Stability",
+  "LeanPF.Wu2018.GridLimit": "Discrete Reconstruction",
+  "LeanPF.PlaneStress.Constitutive": "Plane Stress",
+  "LeanPF.Wu2018.Sensitivity": "Sensitivity Analysis",
+  "LeanPF.PlaneStress.Equivalence": "Barenblatt Equivalence",
+  "LeanPF.Wu2018.Joint": "Gradient Convergence",
+  "LeanPF.PlaneStress.FreeBoundaryRigidity": "Free Boundary Rigidity",
+  "LeanPF.Gamma.Griffith": "Griffith Limit",
+  "LeanPF.Gamma.Cantor": "Cantor Contribution",
+  "LeanPF.Gamma.Convergence": "Γ-Convergence",
+  "LeanPF.Gamma.Relaxation": "Variational Relaxation"
+}
