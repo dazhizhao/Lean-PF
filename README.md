@@ -92,12 +92,9 @@ The unconfined band has a natural width of $`\pi b`$. Suppose damage is confined
 
 ```math
 \begin{cases}
-r\geq1,
-&\text{Linear softening},\\
-\frac12\leq r<1,
-&\text{Softening with increased work of separation},\\
-0<r<\frac12,
-&\text{Hardening followed by softening}.
+r\geq1, &\text{Linear softening},\\
+\frac12\leq r\lt 1, &\text{Softening with increased work of separation},\\
+0\lt r\lt \frac12, &\text{Hardening followed by softening}.
 \end{cases}
 ```
 
@@ -106,8 +103,7 @@ The peak traction $`\sigma_{\max}`$ exceeds $`f_t`$ only below the half-width th
 ```math
 \frac{\sigma_{\max}}{f_t}=
 \begin{cases}
-\displaystyle\frac{1}{\sin(\pi r)},
-&0<r<\frac12,\\
+\displaystyle\frac{1}{\sin(\pi r)}, &0\lt r\lt \frac12,\\
 1,&r\geq\frac12.
 \end{cases}
 ```
@@ -117,18 +113,14 @@ The work of separation $`G_{\mathrm{eff}}`$ increases as soon as the full band n
 ```math
 \frac{G_{\mathrm{eff}}}{G_f}=
 \begin{cases}
-\displaystyle r+\frac{2}{\pi}
-\cot\left(\frac{\pi r}{2}\right),
-&0<r<1,\\
+\displaystyle r+\frac{2}{\pi}\cot\left(\frac{\pi r}{2}\right), &0\lt r\lt 1,\\
 1,&r\geq1.
 \end{cases}
 ```
 
 ![Hardening under spatial confinement](assets/figures/confinement.png)
 
-For $`1/2\leq r<1`$, the area under the curve increases even though the peak traction remains $`f_t`$. Below $`r=1/2`$, traction initially rises with opening.
-
-## The role of transverse deformation in cohesive fracture
+For $`1/2\leq r<1`$, the area under the curve increases even though the peak traction remains $`f_t`$. Below $`r=1/2`$, traction initially r## The role of transverse deformation in cohesive fracture
 
 Even when the full damage band fits inside a strip, the lateral boundary conditions affect its cohesive response. Consider a strip under plane stress with its sides restrained against transverse displacement. The hybrid Rankine formulation of Wu and Nguyen then admits an analytical solution with the one-dimensional damage profile. At the same central damage, the opening depends on Poisson's ratio $`\nu`$ through
 
